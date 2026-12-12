@@ -176,7 +176,14 @@ def dashboard(request: Request, msg: str | None = None, session: Session = Depen
     projects = session.exec(q).all()
     findings = session.exec(select(Finding).order_by(Finding.created_at.desc()).limit(20)).all()
     users = session.exec(select(User).order_by(User.created_at.desc())).all() if user.role == "admin" else []
-    return templates.TemplateResponse("dashboard.html", {"request": request, "user": user, "projects": projects, "findings": findings, "users": users, "csrf_token": create_csrf_token(), "msg": msg})
+    all_findings = session.exec(select(Finding)).all()
+    counts = {
+        "PASS": sum(1 for f in all_findings if f.status=="PASS"),
+        "FAIL": sum(1 for f in all_findings if f.status=="FAIL"),
+        "UNKNOWN": sum(1 for f in all_findings if f.status=="UNKNOWN"),
+        "TOTAL": len(all_findings),
+    }
+    return templates.TemplateResponse("dashboard.html", {"request": request, "user": user, "projects": projects, "findings": findings, "users": users, "csrf_token": create_csrf_token(), "msg": msg, "counts": counts})
 
 
 # ---------- Admin UI actions ----------

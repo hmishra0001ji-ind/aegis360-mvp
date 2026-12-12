@@ -4,153 +4,209 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aegis-360 Dashboard</title>
   <style>
-    :root{--blue:#1a73e8;--blue2:#e8f0fe;--green:#1e8e3e;--red:#d93025;--yellow:#f9ab00;--text:#202124;--muted:#5f6368;--border:#dadce0;--bg:#f8f9fa;--white:#fff;}
-    *{box-sizing:border-box} body{margin:0;font-family:Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
-    .topbar{background:var(--white);border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:0}
-    .left{display:flex;align-items:center;gap:14px}
-    .dots{display:flex;gap:4px}.dots span{width:10px;height:10px;border-radius:50%}
-    .brand{font-size:22px;color:var(--muted);font-weight:500}
-    .search{color:var(--muted);font-size:14px}
-    .right{display:flex;align-items:center;gap:14px}
-    .pill-user{background:var(--blue2);color:var(--blue);padding:8px 12px;border-radius:18px;font-size:13px;font-weight:500}
-    .btn{background:var(--blue);color:#fff;border:0;padding:10px 18px;border-radius:20px;font-size:14px;font-weight:500;cursor:pointer}
-    .btn:hover{background:#1765cc}
-    .btn-outline{background:#fff;color:var(--blue);border:1px solid var(--border);padding:9px 16px;border-radius:20px;font-size:14px;font-weight:500;cursor:pointer}
-    .wrap{max-width:1280px;margin:0 auto;padding:24px}
-    .hero{background:var(--white);border:1px solid var(--border);border-radius:24px;padding:28px;margin-bottom:20px}
-    .hero h1{margin:0 0 8px;font-size:32px;font-weight:400}
-    .hero p{margin:0;color:var(--muted);font-size:15px}
-    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:20px 0}
-    .stat{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:20px}
-    .stat .k{color:var(--muted);font-size:13px}.stat .v{font-size:28px;font-weight:500;margin-top:8px}
-    .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;margin-bottom:16px}
-    .card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
-    .card h2{margin:0 0 14px;font-size:18px;font-weight:500}
-    table{width:100%;border-collapse:collapse} th,td{padding:12px 8px;border-bottom:1px solid #eee;text-align:left;font-size:14px}
-    th{color:var(--muted);font-weight:500}
-    .status{padding:5px 10px;border-radius:12px;font-size:12px;font-weight:500;display:inline-block}
-    .PASS{background:#e6f4ea;color:var(--green)} .FAIL{background:#fce8e6;color:var(--red)} .UNKNOWN{background:#fef7e0;color:#b06000}
-    input,select{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:8px;font-size:14px;background:#fff}
-    label{display:block;margin:8px 0 6px;color:var(--muted);font-size:13px}
-    .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-    .msg{background:#e6f4ea;color:var(--green);padding:12px 14px;border-radius:10px;margin-bottom:16px}
-    .muted{color:var(--muted)} .navlinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-    .navlinks a{color:var(--blue);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:16px}
-    .navlinks a:hover{background:var(--blue2)}
+    :root{--bg:#0b1020;--bg2:#10182b;--panel:#141d34;--panel2:#18233d;--line:#273252;--text:#edf2ff;--muted:#9aa8c7;--blue:#4f8cff;--violet:#8b5cf6;--green:#22c55e;--red:#ef4444;--amber:#f59e0b;}
+    *{box-sizing:border-box} body{margin:0;font-family:Inter,ui-sans-serif,system-ui,Arial,sans-serif;background:radial-gradient(1000px 500px at 0% -10%,#1b2a5c 0%,transparent 60%),radial-gradient(800px 400px at 100% 0%,#3a1d5e 0%,transparent 55%),var(--bg);color:var(--text)}
+    .app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+    .side{border-right:1px solid var(--line);padding:22px 18px;background:rgba(10,15,30,.55);backdrop-filter:blur(8px)}
+    .brand{display:flex;align-items:center;gap:12px;padding:8px 10px;margin-bottom:24px}
+    .mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--violet));display:grid;place-items:center;font-weight:800}
+    .brand h2{margin:0;font-size:20px}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}
+    .nav a{display:flex;align-items:center;gap:10px;padding:12px 12px;border-radius:12px;color:#d9e5ff;text-decoration:none;margin-bottom:6px;font-size:14px}
+    .nav a.active,.nav a:hover{background:rgba(79,140,255,.12);color:#fff}
+    .sidecard{margin-top:22px;padding:16px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03)}
+    .sidecard .k{color:var(--muted);font-size:12px}.sidecard .v{font-size:18px;font-weight:700;margin-top:6px}
+    .main{padding:24px}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}
+    .top h1{margin:0;font-size:30px;letter-spacing:-.01em}.top p{margin:6px 0 0;color:var(--muted)}
+    .userbox{display:flex;align-items:center;gap:12px}
+    .chip{padding:9px 12px;border-radius:999px;background:rgba(79,140,255,.12);border:1px solid rgba(79,140,255,.25);color:#cfe0ff;font-size:13px}
+    .btn{background:linear-gradient(90deg,var(--blue),#6d7cff);color:#fff;border:0;padding:11px 16px;border-radius:12px;font-weight:700;cursor:pointer;font-size:14px}
+    .btn:hover{filter:brightness(1.06)}
+    .btn-ghost{background:transparent;color:#dbe7ff;border:1px solid var(--line);padding:10px 14px;border-radius:12px;font-weight:600;cursor:pointer}
+    .hero{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-bottom:18px}
+    .panel{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+    .hero h2{margin:0 0 8px;font-size:24px}.hero p{margin:0;color:var(--muted);line-height:1.7}
+    .rule{margin-top:16px;display:inline-flex;gap:8px;align-items:center;padding:10px 14px;border-radius:12px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.25);color:#fcd68a;font-weight:600}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:18px}
+    .stat .label{color:var(--muted);font-size:13px}.stat .value{font-size:32px;font-weight:800;margin-top:8px}
+    .stat .sub{color:var(--muted);font-size:12px;margin-top:8px}
+    .barwrap{margin-top:12px;height:10px;background:#0f1730;border-radius:999px;overflow:hidden;border:1px solid #223055}
+    .bar{display:flex;height:100%}.bar .p{background:var(--green)}.bar .f{background:var(--red)}.bar .u{background:var(--amber)}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .panel h3{margin:0 0 14px;font-size:17px}
+    table{width:100%;border-collapse:collapse} th,td{padding:11px 8px;border-bottom:1px solid #223055;text-align:left;font-size:13px;vertical-align:top}
+    th{color:var(--muted);font-weight:600}
+    .badge{display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700}
+    .PASS{background:rgba(34,197,94,.14);color:#86efac}.FAIL{background:rgba(239,68,68,.14);color:#fca5a5}.UNKNOWN{background:rgba(245,158,11,.14);color:#fcd34d}
+    label{display:block;margin:8px 0 6px;color:var(--muted);font-size:12px}
+    input,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #31406a;background:#0f1730;color:var(--text);font-size:14px}
+    input:focus,select:focus{outline:none;border-color:#6aa0ff}
+    .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+    .msg{margin-bottom:16px;padding:12px 14px;border-radius:12px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.25);color:#bbf7d0}
+    .muted{color:var(--muted)} .mt{margin-top:16px} .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .span2{grid-column:span 2}
+    @media (max-width:1100px){.app{grid-template-columns:1fr}.side{border-right:0;border-bottom:1px solid var(--line)}.hero,.stats,.grid{grid-template-columns:1fr}.span2{grid-column:auto}}
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <div class="left">
-      <div class="dots"><span style="background:#4285f4"></span><span style="background:#ea4335"></span><span style="background:#fbbc04"></span><span style="background:#34a853"></span></div>
-      <div class="brand">Aegis-360</div>
-      <div class="search">Security workspace</div>
-    </div>
-    <div class="right">
-      <span class="pill-user">{{ user.email }} • {{ user.role }}</span>
-      <form method="post" action="/logout" style="margin:0">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-        <button class="btn-outline" type="submit">Sign out</button>
-      </form>
-    </div>
-  </div>
-
-  <div class="wrap">
-    <div class="hero">
-      <h1>Evidence-gated security verification</h1>
-      <p>Run checks, collect evidence, and block releases when results are unknown. <strong>UNKNOWN = BLOCK</strong>.</p>
-      <div class="navlinks">
-        <a href="/docs">API Docs</a><a href="/health">Health</a><a href="/report.json">Export JSON Report</a>
+  <div class="app">
+    <aside class="side">
+      <div class="brand"><div class="mark">A</div><div><h2>Aegis-360</h2><p>Security verification</p></div></div>
+      <nav class="nav">
+        <a class="active" href="/">Dashboard</a>
+        <a href="/docs">API Docs</a>
+        <a href="/report.json">JSON Report</a>
+        <a href="/health">Health</a>
+      </nav>
+      <div class="sidecard">
+        <div class="k">Workspace</div>
+        <div class="v">Evidence Gate</div>
+        <div class="muted" style="font-size:12px;margin-top:8px;line-height:1.6">No silent pass. Unknown results block release.</div>
       </div>
-    </div>
-
-    {% if msg %}<div class="msg">{{ msg }}</div>{% endif %}
-
-    <div class="stats">
-      <div class="stat"><div class="k">Projects</div><div class="v">{{ projects|length }}</div></div>
-      <div class="stat"><div class="k">Findings</div><div class="v">{{ findings|length }}</div></div>
-      <div class="stat"><div class="k">Gate rule</div><div class="v" style="font-size:20px;color:var(--blue)">UNKNOWN = BLOCK</div></div>
-      <div class="stat"><div class="k">Coverage model</div><div class="v" style="font-size:20px">120 mapped</div></div>
-    </div>
-
-    {% if user.role == "admin" %}
-    <div class="grid2">
-      <div class="card">
-        <h2>Create project</h2>
-        <form method="post" action="/admin/projects/create">
-          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-          <div class="row">
-            <div><label>Project name</label><input name="name" required placeholder="My Web App"></div>
-            <div><label>Owner</label><input name="owner" value="security-team"></div>
-          </div>
-          <div style="margin-top:12px"><button class="btn" type="submit">Create project</button></div>
-        </form>
+      <div class="sidecard">
+        <div class="k">Signed in</div>
+        <div class="v" style="font-size:15px;word-break:break-word">{{ user.email }}</div>
+        <div class="muted" style="font-size:12px;margin-top:6px">Role: {{ user.role }}</div>
       </div>
-      <div class="card">
-        <h2>Create user</h2>
-        <form method="post" action="/admin/users/create">
-          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-          <label>Email</label><input name="email" type="email" required placeholder="user@example.com">
-          <div class="row">
-            <div><label>Password</label><input name="password" type="password" required minlength="8"></div>
-            <div><label>Role</label><select name="role"><option value="user">user</option><option value="admin">admin</option></select></div>
-          </div>
-          <div style="margin-top:12px"><button class="btn-outline" type="submit">Create user</button></div>
-        </form>
-      </div>
-    </div>
+    </aside>
 
-    <div class="card">
-      <h2>Run checks</h2>
-      <form method="post" action="/admin/run-real-demo" style="margin-bottom:14px">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-        <label>Project</label>
-        <select name="project_id">{% for p in projects %}<option value="{{ p.id }}">{{ p.id }} - {{ p.name }}</option>{% endfor %}</select>
-        <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
-          <button class="btn" type="submit">Run real local checks</button>
+    <main class="main">
+      <div class="top">
+        <div>
+          <h1>Security Dashboard</h1>
+          <p>Run checks, collect evidence, and make release decisions with proof.</p>
         </div>
-      </form>
-      <form method="post" action="/admin/run-deployed">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-        <label>Project for deployed URL check</label>
-        <select name="project_id">{% for p in projects %}<option value="{{ p.id }}">{{ p.id }} - {{ p.name }}</option>{% endfor %}</select>
-        <div class="row" style="margin-top:8px">
-          <div><label>Base URL</label><input name="base_url" placeholder="https://your-deployed-project.com"></div>
-          <div><label>Health path</label><input name="health_path" value="/"></div>
-          <div><label>Protected path (optional)</label><input name="protected_path" placeholder="/admin"></div>
+        <div class="userbox">
+          <span class="chip">120 issues mapped</span>
+          <form method="post" action="/logout" style="margin:0">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button class="btn-ghost" type="submit">Sign out</button>
+          </form>
         </div>
-        <input type="hidden" name="public_cache_path" value="">
-        <div style="margin-top:12px"><button class="btn-outline" type="submit">Run deployed URL checks</button></div>
-      </form>
-    </div>
-    {% endif %}
+      </div>
 
-    <div class="card">
-      <h2>Projects</h2>
-      {% if projects %}
-      <table><thead><tr><th>ID</th><th>Name</th><th>Owner</th></tr></thead><tbody>
-        {% for p in projects %}<tr><td>{{ p.id }}</td><td>{{ p.name }}</td><td>{{ p.owner }}</td></tr>{% endfor %}
-      </tbody></table>
-      {% else %}<p class="muted">No projects yet. Create one to start checks.</p>{% endif %}
-    </div>
+      {% if msg %}<div class="msg">{{ msg }}</div>{% endif %}
 
-    {% if user.role == "admin" %}
-    <div class="card">
-      <h2>Users</h2>
-      <table><thead><tr><th>ID</th><th>Email</th><th>Role</th><th>Active</th></tr></thead><tbody>
-        {% for u in users %}<tr><td>{{ u.id }}</td><td>{{ u.email }}</td><td>{{ u.role }}</td><td>{{ u.is_active }}</td></tr>{% endfor %}
-      </tbody></table>
-    </div>
-    {% endif %}
+      <div class="hero">
+        <div class="panel">
+          <h2>Real security proof, not assumptions</h2>
+          <p>Aegis-360 runs checks against local or deployed targets, stores evidence, and marks every result as <strong>PASS</strong>, <strong>FAIL</strong>, or <strong>UNKNOWN</strong>. If proof is missing, the gate blocks.</p>
+          <div class="rule">⚠ UNKNOWN = BLOCK</div>
+        </div>
+        <div class="panel">
+          <h3>Coverage snapshot</h3>
+          {% set total = counts.TOTAL if counts.TOTAL > 0 else 1 %}
+          <div class="barwrap"><div class="bar">
+            <div class="p" style="width:{{ (counts.PASS / total * 100)|round(1) }}%"></div>
+            <div class="f" style="width:{{ (counts.FAIL / total * 100)|round(1) }}%"></div>
+            <div class="u" style="width:{{ (counts.UNKNOWN / total * 100)|round(1) }}%"></div>
+          </div></div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px">
+            <div><div class="muted" style="font-size:12px">PASS</div><div style="font-size:22px;font-weight:800;color:#86efac">{{ counts.PASS }}</div></div>
+            <div><div class="muted" style="font-size:12px">FAIL</div><div style="font-size:22px;font-weight:800;color:#fca5a5">{{ counts.FAIL }}</div></div>
+            <div><div class="muted" style="font-size:12px">UNKNOWN</div><div style="font-size:22px;font-weight:800;color:#fcd34d">{{ counts.UNKNOWN }}</div></div>
+          </div>
+          <p class="muted" style="margin:14px 0 0;font-size:12px">Based on findings stored in this workspace.</p>
+        </div>
+      </div>
 
-    <div class="card">
-      <h2>Recent findings</h2>
-      {% if findings %}
-      <table><thead><tr><th>ID</th><th>Project</th><th>Title</th><th>Status</th><th>Severity</th></tr></thead><tbody>
-        {% for f in findings %}<tr><td>{{ f.id }}</td><td>{{ f.project_id }}</td><td>{{ f.title }}</td><td><span class="status {{ f.status }}">{{ f.status }}</span></td><td>{{ f.severity }}</td></tr>{% endfor %}
-      </tbody></table>
-      {% else %}<p class="muted">No findings yet. Run checks to generate evidence.</p>{% endif %}
-    </div>
+      <div class="stats">
+        <div class="panel stat"><div class="label">Projects</div><div class="value">{{ projects|length }}</div><div class="sub">Targets under verification</div></div>
+        <div class="panel stat"><div class="label">Total findings</div><div class="value">{{ counts.TOTAL }}</div><div class="sub">Evidence-backed results</div></div>
+        <div class="panel stat"><div class="label">Verified PASS</div><div class="value" style="color:#86efac">{{ counts.PASS }}</div><div class="sub">Proven checks</div></div>
+        <div class="panel stat"><div class="label">Needs proof / fix</div><div class="value" style="color:#fcd34d">{{ counts.FAIL + counts.UNKNOWN }}</div><div class="sub">FAIL + UNKNOWN</div></div>
+      </div>
+
+      {% if user.role == "admin" %}
+      <div class="grid">
+        <div class="panel">
+          <h3>Create project</h3>
+          <form method="post" action="/admin/projects/create">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <div class="row">
+              <div><label>Project name</label><input name="name" required placeholder="BIT Unified Portal"></div>
+              <div><label>Owner</label><input name="owner" value="security-team"></div>
+            </div>
+            <div class="actions"><button class="btn" type="submit">Create project</button></div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h3>Create user</h3>
+          <form method="post" action="/admin/users/create">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <label>Email</label><input name="email" type="email" required placeholder="user@example.com">
+            <div class="row">
+              <div><label>Password</label><input name="password" type="password" required minlength="8"></div>
+              <div><label>Role</label><select name="role"><option value="user">user</option><option value="admin">admin</option></select></div>
+            </div>
+            <div class="actions"><button class="btn-ghost" type="submit">Create user</button></div>
+          </form>
+        </div>
+
+        <div class="panel span2">
+          <h3>Run security checks</h3>
+          <div class="grid" style="gap:14px">
+            <div style="padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02)">
+              <div style="font-weight:700;margin-bottom:6px">Real local checks</div>
+              <div class="muted" style="font-size:13px;margin-bottom:10px">Run built-in BOLA, race, cache, and GraphQL evidence checks.</div>
+              <form method="post" action="/admin/run-real-demo">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <label>Project</label>
+                <select name="project_id">{% for p in projects %}<option value="{{ p.id }}">{{ p.id }} - {{ p.name }}</option>{% endfor %}</select>
+                <div class="actions"><button class="btn" type="submit">Run real local checks</button></div>
+              </form>
+            </div>
+            <div style="padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02)">
+              <div style="font-weight:700;margin-bottom:6px">Deployed URL checks</div>
+              <div class="muted" style="font-size:13px;margin-bottom:10px">Test a running app (local or deployed) and save evidence.</div>
+              <form method="post" action="/admin/run-deployed">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <label>Project</label>
+                <select name="project_id">{% for p in projects %}<option value="{{ p.id }}">{{ p.id }} - {{ p.name }}</option>{% endfor %}</select>
+                <div class="row" style="margin-top:4px">
+                  <div><label>Base URL</label><input name="base_url" placeholder="http://localhost:3000"></div>
+                  <div><label>Health path</label><input name="health_path" value="/api/health"></div>
+                  <div><label>Protected path (optional)</label><input name="protected_path" placeholder="/api/admin/users"></div>
+                </div>
+                <input type="hidden" name="public_cache_path" value="">
+                <div class="actions"><button class="btn-ghost" type="submit">Run deployed URL checks</button></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="grid mt">
+        <div class="panel">
+          <h3>Projects</h3>
+          {% if projects %}
+          <table><thead><tr><th>ID</th><th>Name</th><th>Owner</th></tr></thead><tbody>
+            {% for p in projects %}<tr><td>{{ p.id }}</td><td>{{ p.name }}</td><td>{{ p.owner }}</td></tr>{% endfor %}
+          </tbody></table>
+          {% else %}<p class="muted">No projects yet. Create one to start checks.</p>{% endif %}
+        </div>
+
+        <div class="panel">
+          <h3>Recent findings</h3>
+          {% if findings %}
+          <table><thead><tr><th>ID</th><th>Title</th><th>Status</th><th>Severity</th></tr></thead><tbody>
+            {% for f in findings %}<tr><td>#{{ f.id }}</td><td>{{ f.title }}</td><td><span class="badge {{ f.status }}">{{ f.status }}</span></td><td>{{ f.severity }}</td></tr>{% endfor %}
+          </tbody></table>
+          {% else %}<p class="muted">No findings yet. Run checks to generate evidence.</p>{% endif %}
+        </div>
+
+        {% if user.role == "admin" %}
+        <div class="panel span2">
+          <h3>Users</h3>
+          <table><thead><tr><th>ID</th><th>Email</th><th>Role</th><th>Active</th></tr></thead><tbody>
+            {% for u in users %}<tr><td>{{ u.id }}</td><td>{{ u.email }}</td><td>{{ u.role }}</td><td>{{ "Yes" if u.is_active else "No" }}</td></tr>{% endfor %}
+          </tbody></table>
+        </div>
+        {% endif %}
+      </div>
+    </main>
   </div>
 </body>
 </html>
