@@ -89,6 +89,15 @@
       </form>
       <p class="muted" style="margin-top:10px">Creates findings + evidence for demo. Use CI gate via <code>POST /ci/gate</code>.</p>
       <hr style="border:0;border-top:1px solid #334155;margin:14px 0">
+      <form method="post" action="/admin/run-deployed">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label>Project (deployed target URL test)</label>
+        <select name="project_id">{% for p in projects %}<option value="{{ p.id }}">{{ p.id }} - {{ p.name }}</option>{% endfor %}</select>
+        <label>Base URL (https://your-deployed-app.com)</label><input name="base_url" placeholder="https://example.com" required>
+        <div class="row"><div><label>Health path</label><input name="health_path" value="/"></div><div><label>Protected path (optional)</label><input name="protected_path" placeholder="/api/admin"></div><div><label>Cache check path (optional)</label><input name="public_cache_path" placeholder="/"></div></div>
+        <div style="margin-top:10px"><button class="btn2" type="submit">Run Deployed URL Checks</button></div>
+      </form>
+      <hr style="border:0;border-top:1px solid #334155;margin:14px 0">
       <form method="post" action="/admin/run-real-demo">
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
         <label>Project (real HTTP/GraphQL/race tests)</label>

@@ -12,6 +12,7 @@ from .core.config import settings
 from .services.runners import run_bola_demo, run_race_demo, run_cache_demo, run_graphql_demo
 from .services.real_runners import run_all_real_tests
 from .services.coverage import run_coverage
+from .services.deployed_runner import run_deployed_target_checks
 
 app = FastAPI(title="Aegis-360 MVP", version="0.3.0")
 templates = Jinja2Templates(directory="app/templates")
@@ -113,6 +114,13 @@ class CiGateIn(BaseModel):
     project_id: int
     version: str = "local"
     min_pass_count: int = 1
+
+class DeployedRunIn(BaseModel):
+    project_id: int
+    base_url: str
+    health_path: str = "/"
+    protected_path: str | None = None
+    public_cache_path: str | None = None
 
 
 @app.get("/health")
@@ -321,6 +329,25 @@ def coverage_run(project_id: int, request: Request, session: Session = Depends(g
     if not project:
         raise HTTPException(status_code=404, detail="Project not found")
     return run_coverage(session, project_id)
+
+@app.post("/admin/run-deployed")
+def admin_run_deployed(request: Request, project_id: int = Form(...), base_url: str = Form(...), health_path: str = Form('/'), protected_path: str = Form(''), public_cache_path: str = Form(''), csrf_token: str = Form(''), session: Session = Depends(get_session)):
+    user = require_admin(request, session); csrf_or_400(csrf_token)
+    project = session.get(Project, project_id)
+    if not project:
+        raise HTTPException(status_code=404, detail="Project not found")
+    run_deployed_target_checks(session, project_id, base_url.strip(), health_path.strip() or '/', protected_path.strip() or None, public_cache_path.strip() or None)
+    audit(session, user.id, "deployed_run", base_url)
+    return RedirectResponse(url="/?msg=Deployed+target+checks+completed", status_code=303)
+
+@app.post("/api/run-deployed")
+def api_run_deployed(payload: DeployedRunIn, request: Request, session: Session = Depends(get_session)):
+    require_admin(request, session)
+    project = session.get(Project, payload.project_id)
+    if not project:
+        raise HTTPException(status_code=404, detail="Project not found")
+    run_deployed_target_checks(session, payload.project_id, payload.base_url, payload.health_path, payload.protected_path, payload.public_cache_path)
+    return {"ok": True}
 
 
 @app.get("/report.json")
