@@ -4,37 +4,36 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sign in – Aegis-360</title>
   <style>
-    :root{--bg:#0b1020;--panel:#121a2f;--panel2:#18223d;--line:#263152;--text:#eef3ff;--muted:#9aa7c7;--blue:#4f8cff;--violet:#8b5cf6;--green:#22c55e;--red:#ef4444;}
-    *{box-sizing:border-box} body{margin:0;font-family:Inter,ui-sans-serif,system-ui,Arial,sans-serif;background:radial-gradient(1200px 600px at 10% -10%,#1e2a5a 0%,transparent 60%),radial-gradient(900px 500px at 100% 0%,#3b1d63 0%,transparent 55%),var(--bg);color:var(--text);min-height:100vh;display:grid;place-items:center;padding:24px}
-    .shell{width:100%;max-width:980px;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:stretch}
-    .hero{padding:28px 10px}
-    .badge{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #31406a;border-radius:999px;color:#cdd9ff;background:rgba(255,255,255,.03);font-size:13px}
-    .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 6px rgba(34,197,94,.12)}
-    h1{font-size:48px;line-height:1.05;margin:18px 0 14px;letter-spacing:-.02em}
-    h1 span{background:linear-gradient(90deg,#7fb0ff,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent}
-    .lead{color:var(--muted);font-size:17px;line-height:1.7;max-width:520px}
-    .points{margin-top:28px;display:grid;gap:12px}
-    .point{display:flex;gap:12px;align-items:flex-start;color:#d7e2ff}
-    .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(79,140,255,.15);color:#8fb4ff;font-weight:700;font-size:13px;border:1px solid rgba(79,140,255,.25)}
-    .card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));backdrop-filter: blur(8px);border:1px solid var(--line);border-radius:24px;padding:32px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
-    .logo{font-weight:700;font-size:20px;margin-bottom:18px;display:flex;align-items:center;gap:10px}
-    .logoMark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--violet));display:grid;place-items:center;font-size:16px}
-    .sub{color:var(--muted);margin:0 0 22px}
-    label{display:block;font-size:13px;color:#c6d3ee;margin:0 0 8px}
-    input{width:100%;padding:14px 14px;border-radius:12px;border:1px solid #34456f;background:#0e1630;color:var(--text);font-size:15px;outline:none}
-    input:focus{border-color:#6aa0ff;box-shadow:0 0 0 4px rgba(79,140,255,.15)}
+    :root{--bg:#fbfbfa;--surface:#fff;--text:#1f1f1f;--muted:#5f6368;--line:#e6e7e9;--blue:#1a73e8;--blue2:#1765cc;}
+    *{box-sizing:border-box} body{margin:0;font-family:Google Sans,Inter,ui-sans-serif,system-ui,Arial,sans-serif;background:linear-gradient(180deg,#f7f8ff 0%,#fbfbfa 30%);color:var(--text);min-height:100vh;display:grid;place-items:center;padding:24px}
+    .shell{width:100%;max-width:980px;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
+    .badge{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border-radius:999px;background:#eef4ff;border:1px solid #dfe8fb;color:#3c4043;font-size:13px}
+    .spark{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#4285f4,#a142f4)}
+    h1{font-size:48px;line-height:1.08;margin:18px 0 14px;letter-spacing:-.03em;font-weight:600}
+    h1 span{background:linear-gradient(90deg,#1a73e8,#7c5cff 55%,#0f9d8a);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{color:#444746;font-size:18px;line-height:1.75;max-width:520px}
+    .points{margin-top:26px;display:grid;gap:12px}
+    .point{display:flex;gap:12px;align-items:flex-start}
+    .ic{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:#e8f0fe;color:#1967d2;font-weight:700;font-size:13px}
+    .card{background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:28px;padding:34px;box-shadow:0 10px 30px rgba(31,41,55,.05)}
+    .logo{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+    .mark{width:38px;height:38px;border-radius:14px;background:linear-gradient(135deg,#4285f4,#8ab4f8 45%,#c58af9);display:grid;place-items:center;color:#fff;font-weight:700}
+    .sub{color:var(--muted);margin:0 0 20px}
+    label{display:block;font-size:13px;color:var(--muted);margin:0 0 8px}
+    input{width:100%;padding:14px 14px;border-radius:12px;border:1px solid #dadce0;background:#fff;color:var(--text);font-size:15px;outline:none}
+    input:focus{border-color:#8ab4f8;box-shadow:0 0 0 4px rgba(26,115,232,.1)}
     .field{margin-bottom:16px}
-    .btn{width:100%;margin-top:10px;padding:14px 16px;border:0;border-radius:12px;background:linear-gradient(90deg,var(--blue),#6d7cff);color:white;font-size:15px;font-weight:700;cursor:pointer}
-    .btn:hover{filter:brightness(1.06)}
-    .err{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);color:#fecaca;padding:12px 14px;border-radius:12px;margin-bottom:16px;font-size:14px}
+    .btn{width:100%;margin-top:10px;padding:14px 16px;border:0;border-radius:12px;background:var(--blue);color:white;font-size:15px;font-weight:600;cursor:pointer}
+    .btn:hover{background:var(--blue2)}
+    .err{background:#fce8e6;border:1px solid #f6c7c2;color:#c5221f;padding:12px 14px;border-radius:12px;margin-bottom:16px;font-size:14px}
     .meta{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.7}
-    @media (max-width:860px){.shell{grid-template-columns:1fr}.hero{padding:6px 2px}h1{font-size:38px}}
+    @media (max-width:860px){.shell{grid-template-columns:1fr} h1{font-size:38px}}
   </style>
 </head>
 <body>
   <div class="shell">
-    <div class="hero">
-      <div class="badge"><span class="dot"></span> Evidence-gated security platform</div>
+    <div>
+      <div class="badge"><span class="spark"></span> Evidence-gated security platform</div>
       <h1>Trust security claims<br><span>only when proven.</span></h1>
       <p class="lead">Aegis-360 tests real flows, collects evidence, and blocks release when results are unknown. No silent pass. No fake confidence.</p>
       <div class="points">
@@ -44,15 +43,15 @@
       </div>
     </div>
     <div class="card">
-      <div class="logo"><div class="logoMark">A</div> Aegis-360</div>
-      <h2 style="margin:0 0 6px;font-size:28px">Welcome back</h2>
+      <div class="logo"><div class="mark">A</div><div style="font-weight:600;font-size:20px;color:#444">Aegis-360</div></div>
+      <h2 style="margin:0 0 6px;font-size:30px;font-weight:600">Welcome back</h2>
       <p class="sub">Sign in to your security workspace</p>
       {% if error %}<div class="err">{{ error }}</div>{% endif %}
       <form method="post" action="/login">
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
         <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="username" placeholder="admin@local.test"></div>
         <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" required autocomplete="current-password" placeholder="Enter password"></div>
-        <button class="btn" type="submit">Sign in to dashboard →</button>
+        <button class="btn" type="submit">Sign in to dashboard</button>
       </form>
       <div class="meta">Default admin: <code>admin@local.test</code> / <code>ChangeMe123!</code><br>Local production-ready MVP • CSRF protected • RBAC enabled</div>
     </div>

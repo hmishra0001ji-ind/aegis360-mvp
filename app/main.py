@@ -337,6 +337,11 @@ def coverage_run(project_id: int, request: Request, session: Session = Depends(g
         raise HTTPException(status_code=404, detail="Project not found")
     return run_coverage(session, project_id)
 
+@app.get("/how-to-use")
+def how_to_use(request: Request, session: Session = Depends(get_session)):
+    user = require_user(request, session)
+    return templates.TemplateResponse("how_to_use.html", {"request": request, "user": user})
+
 @app.get("/solutions")
 def solutions(request: Request, session: Session = Depends(get_session)):
     user = require_user(request, session)
