@@ -1,9 +1,11 @@
 from itsdangerous import URLSafeSerializer, BadSignature
 from passlib.context import CryptContext
 from .config import settings
+import secrets
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 serializer = URLSafeSerializer(settings.SECRET_KEY, salt="session")
+csrf_serializer = URLSafeSerializer(settings.SECRET_KEY, salt="csrf")
 
 
 def hash_password(password: str) -> str:
@@ -25,3 +27,17 @@ def read_session(token: str | None):
         return serializer.loads(token)
     except BadSignature:
         return None
+
+
+def create_csrf_token() -> str:
+    return csrf_serializer.dumps({"n": secrets.token_hex(16)})
+
+
+def verify_csrf_token(token: str | None) -> bool:
+    if not token:
+        return False
+    try:
+        data = csrf_serializer.loads(token)
+        return bool(data.get("n"))
+    except BadSignature:
+        return False

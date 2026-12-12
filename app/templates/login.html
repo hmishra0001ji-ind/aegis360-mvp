@@ -20,6 +20,7 @@
     <p>Evidence-gated security verification. Sign in to continue.</p>
     {% if error %}<div class="err">{{ error }}</div>{% endif %}
     <form method="post" action="/login">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
       <label>Email</label>
       <input name="email" type="email" required autocomplete="username">
       <label>Password</label>

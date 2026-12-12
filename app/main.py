@@ -1,5 +1,5 @@
 from fastapi import FastAPI, Depends, Request, Form, HTTPException
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.responses import HTMLResponse, RedirectResponse, JSONResponse
 from fastapi.templating import Jinja2Templates
 from sqlmodel import Session, select
 from pydantic import BaseModel
@@ -7,13 +7,12 @@ from datetime import datetime, timedelta
 from .db import init_db, get_session
 from .models import Project, Invariant, Finding, Evidence, User, AuditLog
 from .gate import gate_decision, authorize_owner_only
-from .core.security import verify_password, create_session, read_session
+from .core.security import verify_password, create_session, read_session, create_csrf_token, verify_csrf_token, hash_password
 from .core.config import settings
+from .services.runners import run_bola_demo, run_race_demo, run_cache_demo, run_graphql_demo
 
-app = FastAPI(title="Aegis-360 MVP", version="0.2.0")
+app = FastAPI(title="Aegis-360 MVP", version="0.3.0")
 templates = Jinja2Templates(directory="app/templates")
-
-# simple in-memory login rate limit (local MVP)
 LOGIN_ATTEMPTS: dict[str, list[datetime]] = {}
 
 
@@ -34,7 +33,7 @@ async def security_headers(request: Request, call_next):
     return response
 
 
-def get_current_user(request: Request, session: Session = Depends(get_session)):
+def get_current_user(request: Request, session: Session):
     data = read_session(request.cookies.get(settings.SESSION_COOKIE_NAME))
     if not data:
         return None
@@ -44,14 +43,14 @@ def get_current_user(request: Request, session: Session = Depends(get_session)):
     return user
 
 
-def require_user(request: Request, session: Session = Depends(get_session)):
+def require_user(request: Request, session: Session):
     user = get_current_user(request, session)
     if not user:
         raise HTTPException(status_code=401, detail="Authentication required")
     return user
 
 
-def require_admin(request: Request, session: Session = Depends(get_session)):
+def require_admin(request: Request, session: Session):
     user = require_user(request, session)
     if user.role != "admin":
         raise HTTPException(status_code=403, detail="Admin access required")
@@ -61,6 +60,11 @@ def require_admin(request: Request, session: Session = Depends(get_session)):
 def audit(session: Session, user_id: int | None, action: str, detail: str = ""):
     session.add(AuditLog(user_id=user_id, action=action, detail=detail))
     session.commit()
+
+
+def csrf_or_400(token: str | None):
+    if not verify_csrf_token(token):
+        raise HTTPException(status_code=400, detail="Invalid CSRF token")
 
 
 class ProjectIn(BaseModel):
@@ -79,7 +83,7 @@ class FindingIn(BaseModel):
     project_id: int
     invariant_id: int | None = None
     title: str
-    status: str  # PASS/FAIL/UNKNOWN
+    status: str
     severity: str = "high"
     details: str = ""
 
@@ -100,41 +104,46 @@ class AuthzCheckIn(BaseModel):
     policy_exists: bool = True
 
 
+class CiGateIn(BaseModel):
+    project_id: int
+    version: str = "local"
+    min_pass_count: int = 1
+
+
 @app.get("/health")
 def health():
     return {"ok": True, "service": "aegis360-mvp", "env": settings.APP_ENV}
 
 
-# ---------- Auth ----------
 @app.get("/login", response_class=HTMLResponse)
 def login_page(request: Request):
-    return templates.TemplateResponse("login.html", {"request": request, "error": None})
+    return templates.TemplateResponse("login.html", {"request": request, "error": None, "csrf_token": create_csrf_token()})
 
 
 @app.post("/login")
-def login(request: Request, email: str = Form(...), password: str = Form(...), session: Session = Depends(get_session)):
+def login(request: Request, email: str = Form(...), password: str = Form(...), csrf_token: str = Form(""), session: Session = Depends(get_session)):
+    if not verify_csrf_token(csrf_token):
+        return templates.TemplateResponse("login.html", {"request": request, "error": "Invalid CSRF token", "csrf_token": create_csrf_token()}, status_code=400)
     ip = request.client.host if request.client else "unknown"
     now = datetime.utcnow()
     attempts = [t for t in LOGIN_ATTEMPTS.get(ip, []) if now - t < timedelta(minutes=10)]
     if len(attempts) >= 10:
-        return templates.TemplateResponse("login.html", {"request": request, "error": "Too many attempts. Try later."}, status_code=429)
-    attempts.append(now)
-    LOGIN_ATTEMPTS[ip] = attempts
-
+        return templates.TemplateResponse("login.html", {"request": request, "error": "Too many attempts. Try later.", "csrf_token": create_csrf_token()}, status_code=429)
+    attempts.append(now); LOGIN_ATTEMPTS[ip] = attempts
     user = session.exec(select(User).where(User.email == email.strip().lower())).first()
     if not user or not verify_password(password, user.password_hash):
         audit(session, None, "login_failed", email)
-        return templates.TemplateResponse("login.html", {"request": request, "error": "Invalid credentials"}, status_code=401)
+        return templates.TemplateResponse("login.html", {"request": request, "error": "Invalid credentials", "csrf_token": create_csrf_token()}, status_code=401)
     token = create_session(user.id, user.role)
     audit(session, user.id, "login_success", user.email)
     resp = RedirectResponse(url="/", status_code=303)
-    secure = settings.APP_ENV != "local"
-    resp.set_cookie(settings.SESSION_COOKIE_NAME, token, httponly=True, secure=secure, samesite="lax", max_age=60*60*8)
+    resp.set_cookie(settings.SESSION_COOKIE_NAME, token, httponly=True, secure=settings.APP_ENV != "local", samesite="lax", max_age=60*60*8)
     return resp
 
 
 @app.post("/logout")
-def logout(request: Request, session: Session = Depends(get_session)):
+def logout(request: Request, csrf_token: str = Form(""), session: Session = Depends(get_session)):
+    csrf_or_400(csrf_token)
     user = get_current_user(request, session)
     if user:
         audit(session, user.id, "logout", user.email)
@@ -143,9 +152,8 @@ def logout(request: Request, session: Session = Depends(get_session)):
     return resp
 
 
-# ---------- Dashboard ----------
 @app.get("/", response_class=HTMLResponse)
-def dashboard(request: Request, session: Session = Depends(get_session)):
+def dashboard(request: Request, msg: str | None = None, session: Session = Depends(get_session)):
     user = get_current_user(request, session)
     if not user:
         return RedirectResponse(url="/login", status_code=303)
@@ -154,7 +162,52 @@ def dashboard(request: Request, session: Session = Depends(get_session)):
         q = q.where(Project.owner_user_id == user.id)
     projects = session.exec(q).all()
     findings = session.exec(select(Finding).order_by(Finding.created_at.desc()).limit(20)).all()
-    return templates.TemplateResponse("dashboard.html", {"request": request, "user": user, "projects": projects, "findings": findings})
+    users = session.exec(select(User).order_by(User.created_at.desc())).all() if user.role == "admin" else []
+    return templates.TemplateResponse("dashboard.html", {"request": request, "user": user, "projects": projects, "findings": findings, "users": users, "csrf_token": create_csrf_token(), "msg": msg})
+
+
+# ---------- Admin UI actions ----------
+@app.post("/admin/projects/create")
+def admin_create_project(request: Request, name: str = Form(...), owner: str = Form("security-team"), csrf_token: str = Form(""), session: Session = Depends(get_session)):
+    user = require_admin(request, session); csrf_or_400(csrf_token)
+    name = name.strip()
+    if not name:
+        raise HTTPException(status_code=400, detail="Project name required")
+    obj = Project(name=name, owner=owner.strip() or "security-team", owner_user_id=user.id)
+    session.add(obj); session.commit(); session.refresh(obj)
+    audit(session, user.id, "project_created", obj.name)
+    return RedirectResponse(url="/?msg=Project+created", status_code=303)
+
+
+@app.post("/admin/users/create")
+def admin_create_user(request: Request, email: str = Form(...), password: str = Form(...), role: str = Form("user"), csrf_token: str = Form(""), session: Session = Depends(get_session)):
+    user = require_admin(request, session); csrf_or_400(csrf_token)
+    email = email.strip().lower()
+    if role not in {"admin", "user"}:
+        raise HTTPException(status_code=400, detail="Invalid role")
+    if len(password) < 8:
+        raise HTTPException(status_code=400, detail="Password too short")
+    existing = session.exec(select(User).where(User.email == email)).first()
+    if existing:
+        raise HTTPException(status_code=400, detail="User already exists")
+    session.add(User(email=email, password_hash=hash_password(password), role=role))
+    session.commit()
+    audit(session, user.id, "user_created", f"{email}:{role}")
+    return RedirectResponse(url="/?msg=User+created", status_code=303)
+
+
+@app.post("/admin/run-demo")
+def admin_run_demo(request: Request, project_id: int = Form(...), csrf_token: str = Form(""), session: Session = Depends(get_session)):
+    user = require_admin(request, session); csrf_or_400(csrf_token)
+    project = session.get(Project, project_id)
+    if not project:
+        raise HTTPException(status_code=404, detail="Project not found")
+    run_bola_demo(session, project_id)
+    run_race_demo(session, project_id)
+    run_cache_demo(session, project_id)
+    run_graphql_demo(session, project_id)
+    audit(session, user.id, "demo_run", f"project={project_id}")
+    return RedirectResponse(url="/?msg=Demo+runners+completed", status_code=303)
 
 
 # ---------- API (RBAC) ----------
@@ -162,8 +215,7 @@ def dashboard(request: Request, session: Session = Depends(get_session)):
 def create_project(payload: ProjectIn, request: Request, session: Session = Depends(get_session)):
     user = require_admin(request, session)
     obj = Project(name=payload.name, owner=payload.owner, owner_user_id=user.id)
-    session.add(obj)
-    session.commit(); session.refresh(obj)
+    session.add(obj); session.commit(); session.refresh(obj)
     audit(session, user.id, "project_created", obj.name)
     return obj
 
@@ -227,12 +279,40 @@ def create_evidence(payload: EvidenceIn, request: Request, session: Session = De
 @app.post("/gate")
 def gate(payload: GateIn):
     bad = [s for s in payload.statuses if s not in {"PASS", "FAIL", "UNKNOWN"}]
-    if bad:
-        return {"decision": "BLOCK", "reason": f"invalid statuses: {bad}"}
-    return gate_decision(payload.statuses)
+    return {"decision": "BLOCK", "reason": f"invalid statuses: {bad}"} if bad else gate_decision(payload.statuses)
 
 
 @app.post("/checks/authz-owner")
 def check_authz_owner(payload: AuthzCheckIn):
     allowed, reason = authorize_owner_only(payload.actor_user_id, payload.owner_user_id, payload.policy_exists)
     return {"allowed": allowed, "reason": reason, "status": "PASS" if allowed else "FAIL"}
+
+
+# ---------- CI gate + report ----------
+@app.post("/ci/gate")
+def ci_gate(payload: CiGateIn, session: Session = Depends(get_session)):
+    findings = session.exec(select(Finding).where(Finding.project_id == payload.project_id)).all()
+    statuses = [f.status for f in findings]
+    decision = gate_decision(statuses)
+    pass_count = sum(1 for s in statuses if s == "PASS")
+    if decision["decision"] == "PASS" and pass_count < payload.min_pass_count:
+        decision = {"decision": "BLOCK", "reason": f"not enough PASS findings ({pass_count}/{payload.min_pass_count})"}
+    return {"project_id": payload.project_id, "version": payload.version, "statuses": statuses, **decision}
+
+
+@app.get("/report.json")
+def report_json(request: Request, session: Session = Depends(get_session)):
+    user = require_user(request, session)
+    projects = session.exec(select(Project)).all() if user.role == "admin" else session.exec(select(Project).where(Project.owner_user_id == user.id)).all()
+    project_ids = [p.id for p in projects]
+    findings = session.exec(select(Finding)).all()
+    findings = [f for f in findings if f.project_id in project_ids]
+    evidence = session.exec(select(Evidence)).all()
+    evidence = [e for e in evidence if any(f.id == e.finding_id for f in findings)]
+    return JSONResponse({
+        "generated_at": datetime.utcnow().isoformat() + "Z",
+        "user": {"id": user.id, "email": user.email, "role": user.role},
+        "projects": [p.model_dump() for p in projects],
+        "findings": [f.model_dump() for f in findings],
+        "evidence": [e.model_dump() for e in evidence],
+    })

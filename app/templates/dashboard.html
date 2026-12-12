@@ -5,20 +5,24 @@
   <title>Aegis-360 Dashboard</title>
   <style>
     body{font-family:system-ui,Arial,sans-serif;background:#0b1220;color:#e2e8f0;margin:0}
-    .wrap{max-width:1100px;margin:0 auto;padding:24px}
+    .wrap{max-width:1180px;margin:0 auto;padding:24px}
     .top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}
     .brand h1{margin:0;font-size:28px}.brand p{margin:4px 0 0;color:#94a3b8}
     .btn{background:#22c55e;color:#052e16;border:0;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:20px 0}
+    .btn2{background:#334155;color:#e2e8f0;border:0;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:20px 0}
     .card{background:#111827;border:1px solid #334155;border-radius:14px;padding:18px}
     .k{color:#94a3b8;font-size:13px}.v{font-size:24px;font-weight:700;margin-top:6px}
     table{width:100%;border-collapse:collapse} th,td{padding:10px;border-bottom:1px solid #334155;text-align:left;font-size:14px}
     th{color:#94a3b8;font-weight:600}
     .pill{padding:4px 8px;border-radius:999px;font-size:12px;font-weight:700;display:inline-block}
     .PASS{background:#14532d;color:#86efac}.FAIL{background:#7f1d1d;color:#fca5a5}.UNKNOWN{background:#78350f;color:#fcd34d}
-    .muted{color:#94a3b8}
-    .nav{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 20px}
+    .muted{color:#94a3b8}.nav{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 20px}
     .nav a{color:#cbd5e1;text-decoration:none;background:#111827;border:1px solid #334155;padding:8px 12px;border-radius:10px;font-size:14px}
+    input,select{padding:10px;border-radius:8px;border:1px solid #475569;background:#0b1220;color:#e2e8f0;width:100%}
+    label{display:block;margin:8px 0 4px;color:#94a3b8;font-size:13px}
+    .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+    .msg{background:#052e16;color:#86efac;padding:10px;border-radius:8px;margin-bottom:12px}
   </style>
 </head>
 <body>
@@ -28,20 +32,64 @@
         <h1>Aegis-360</h1>
         <p>Evidence-gated security verification dashboard</p>
       </div>
-      <form method="post" action="/logout"><button class="btn" type="submit">Logout</button></form>
+      <form method="post" action="/logout">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button class="btn" type="submit">Logout</button>
+      </form>
     </div>
 
     <div class="nav">
       <a href="/docs">API Docs</a>
       <a href="/health">Health</a>
+      <a href="/report.json">Report JSON</a>
     </div>
+
+    {% if msg %}<div class="msg">{{ msg }}</div>{% endif %}
 
     <div class="grid">
       <div class="card"><div class="k">Signed in as</div><div class="v" style="font-size:18px">{{ user.email }}</div><div class="muted">Role: {{ user.role }}</div></div>
       <div class="card"><div class="k">Projects</div><div class="v">{{ projects|length }}</div></div>
-      <div class="card"><div class="k">Recent findings</div><div class="v">{{ findings|length }}</div></div>
+      <div class="card"><div class="k">Findings</div><div class="v">{{ findings|length }}</div></div>
       <div class="card"><div class="k">Gate rule</div><div class="v" style="font-size:18px">UNKNOWN = BLOCK</div></div>
     </div>
+
+    {% if user.role == "admin" %}
+    <div class="card" style="margin-bottom:16px">
+      <h2 style="margin:0 0 12px;font-size:18px">Admin: Create Project</h2>
+      <form method="post" action="/admin/projects/create">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="row">
+          <div><label>Name</label><input name="name" required></div>
+          <div><label>Owner</label><input name="owner" value="security-team"></div>
+        </div>
+        <div style="margin-top:10px"><button class="btn2" type="submit">Create project</button></div>
+      </form>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <h2 style="margin:0 0 12px;font-size:18px">Admin: Create User</h2>
+      <form method="post" action="/admin/users/create">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="row">
+          <div><label>Email</label><input name="email" type="email" required></div>
+          <div><label>Password</label><input name="password" type="password" required minlength="8"></div>
+          <div><label>Role</label><select name="role"><option value="user">user</option><option value="admin">admin</option></select></div>
+        </div>
+        <div style="margin-top:10px"><button class="btn2" type="submit">Create user</button></div>
+      </form>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <h2 style="margin:0 0 12px;font-size:18px">Admin: Run Demo Runners</h2>
+      <form method="post" action="/admin/run-demo">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label>Project</label>
+        <select name="project_id">{% for p in projects %}<option value="{{ p.id }}">{{ p.id }} - {{ p.name }}</option>{% endfor %}</select>
+        <div style="margin-top:10px"><button class="btn2" type="submit">Run BOLA/Race/Cache/GraphQL demo</button></div>
+      </form>
+      <p class="muted" style="margin-top:10px">Creates findings + evidence for demo. Use CI gate via <code>POST /ci/gate</code>.</p>
+    </div>
+    {% endif %}
 
     <div class="card" style="margin-bottom:16px">
       <h2 style="margin:0 0 12px;font-size:18px">Projects</h2>
@@ -49,16 +97,25 @@
       <table><thead><tr><th>ID</th><th>Name</th><th>Owner</th></tr></thead><tbody>
         {% for p in projects %}<tr><td>{{ p.id }}</td><td>{{ p.name }}</td><td>{{ p.owner }}</td></tr>{% endfor %}
       </tbody></table>
-      {% else %}<p class="muted">No projects yet. Use API <code>POST /projects</code> (admin).</p>{% endif %}
+      {% else %}<p class="muted">No projects yet.</p>{% endif %}
     </div>
+
+    {% if user.role == "admin" %}
+    <div class="card" style="margin-bottom:16px">
+      <h2 style="margin:0 0 12px;font-size:18px">Users</h2>
+      <table><thead><tr><th>ID</th><th>Email</th><th>Role</th><th>Active</th></tr></thead><tbody>
+        {% for u in users %}<tr><td>{{ u.id }}</td><td>{{ u.email }}</td><td>{{ u.role }}</td><td>{{ u.is_active }}</td></tr>{% endfor %}
+      </tbody></table>
+    </div>
+    {% endif %}
 
     <div class="card">
       <h2 style="margin:0 0 12px;font-size:18px">Recent Findings</h2>
       {% if findings %}
-      <table><thead><tr><th>ID</th><th>Title</th><th>Status</th><th>Severity</th></tr></thead><tbody>
-        {% for f in findings %}<tr><td>{{ f.id }}</td><td>{{ f.title }}</td><td><span class="pill {{ f.status }}">{{ f.status }}</span></td><td>{{ f.severity }}</td></tr>{% endfor %}
+      <table><thead><tr><th>ID</th><th>Project</th><th>Title</th><th>Status</th><th>Severity</th></tr></thead><tbody>
+        {% for f in findings %}<tr><td>{{ f.id }}</td><td>{{ f.project_id }}</td><td>{{ f.title }}</td><td><span class="pill {{ f.status }}">{{ f.status }}</span></td><td>{{ f.severity }}</td></tr>{% endfor %}
       </tbody></table>
-      {% else %}<p class="muted">No findings yet. Run checks and create findings via API.</p>{% endif %}
+      {% else %}<p class="muted">No findings yet.</p>{% endif %}
     </div>
   </div>
 </body>
