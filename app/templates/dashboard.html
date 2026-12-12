@@ -4,42 +4,42 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aegis-360 Dashboard</title>
   <style>
-    :root{--bg:#fbfbfa;--surface:#fff;--surface2:#f7f8fa;--line:#e6e7e9;--text:#1f1f1f;--muted:#5f6368;--blue:#1a73e8;--green:#188038;--red:#d93025;--amber:#b06000;}
-    *{box-sizing:border-box} body{margin:0;font-family:Google Sans,Inter,ui-sans-serif,system-ui,Arial,sans-serif;background:linear-gradient(180deg,#f7f8ff 0%,#fbfbfa 24%);color:var(--text)}
+    :root{--bg:#030637;--surface:#1f0a3d;--surface2:#2a0f4a;--line:#5a1a6a;--text:#f6ecff;--muted:#d8c0e6;--blue:#910A67;--green:#7ee7a0;--red:#ff8fa3;--amber:#ffcc7a;}
+    *{box-sizing:border-box} body{margin:0;font-family:Google Sans,Inter,ui-sans-serif,system-ui,Arial,sans-serif;background:radial-gradient(900px 500px at 10% -10%,#720455 0%,transparent 60%),radial-gradient(800px 500px at 100% 0%,#3C0753 0%,transparent 55%),linear-gradient(180deg,#030637 0%,#14052d 100%);color:var(--text)}
     .app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
-    .side{border-right:1px solid var(--line);padding:22px 18px;background:rgba(255,255,255,.7);backdrop-filter:blur(8px)}
+    .side{border-right:1px solid var(--line);padding:22px 18px;background:rgba(20,5,45,.72);backdrop-filter:blur(8px)}
     .brand{display:flex;align-items:center;gap:12px;padding:8px 10px;margin-bottom:24px}
-    .mark{width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,#4285f4,#8ab4f8 45%,#c58af9);display:grid;place-items:center;font-weight:700;color:#fff}
+    .mark{width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,#910A67,#720455 45%,#3C0753);display:grid;place-items:center;font-weight:700;color:#fff}
     .brand h2{margin:0;font-size:20px;font-weight:600}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}
-    .nav a{display:flex;align-items:center;gap:10px;padding:12px 12px;border-radius:12px;color:#3c4043;text-decoration:none;margin-bottom:6px;font-size:14px}
-    .nav a.active,.nav a:hover{background:#eef4ff;color:#1967d2}
+    .nav a{display:flex;align-items:center;gap:10px;padding:12px 12px;border-radius:12px;color:#f0ddf7;text-decoration:none;margin-bottom:6px;font-size:14px}
+    .nav a.active,.nav a:hover{background:rgba(145,10,103,.2);color:#ffd6f6}
     .sidecard{margin-top:20px;padding:16px;border:1px solid var(--line);border-radius:18px;background:#fff}
     .sidecard .k{color:var(--muted);font-size:12px}.sidecard .v{font-size:17px;font-weight:600;margin-top:6px}
     .main{padding:24px}
     .top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}
     .top h1{margin:0;font-size:32px;letter-spacing:-.02em;font-weight:600}.top p{margin:6px 0 0;color:var(--muted)}
     .userbox{display:flex;align-items:center;gap:12px}
-    .chip{padding:9px 12px;border-radius:999px;background:#eef4ff;border:1px solid #dfe8fb;color:#1967d2;font-size:13px;font-weight:500}
-    .btn{background:var(--blue);color:#fff;border:0;padding:11px 16px;border-radius:12px;font-weight:600;cursor:pointer;font-size:14px}
-    .btn:hover{background:#1765cc}
-    .btn-ghost{background:#fff;color:#3c4043;border:1px solid var(--line);padding:10px 14px;border-radius:12px;font-weight:600;cursor:pointer}
+    .chip{padding:9px 12px;border-radius:999px;background:rgba(145,10,103,.18);border:1px solid #910A67;color:#ffd6f6;font-size:13px;font-weight:500}
+    .btn{background:linear-gradient(90deg,#910A67,#720455);color:#fff;border:0;padding:11px 16px;border-radius:12px;font-weight:600;cursor:pointer;font-size:14px}
+    .btn:hover{background:linear-gradient(90deg,#a10f73,#5a0444)}
+    .btn-ghost{background:rgba(60,7,83,.35);color:#f0ddf7;border:1px solid var(--line);padding:10px 14px;border-radius:12px;font-weight:600;cursor:pointer}
     .hero{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-bottom:18px}
-    .panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 2px 10px rgba(31,41,55,.03)}
+    .panel{background:rgba(60,7,83,.35);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 2px 10px rgba(31,41,55,.03)}
     .hero h2{margin:0 0 8px;font-size:24px;font-weight:600}.hero p{margin:0;color:var(--muted);line-height:1.75}
-    .rule{margin-top:16px;display:inline-flex;gap:8px;align-items:center;padding:10px 14px;border-radius:12px;background:#fef7e0;border:1px solid #f5e2a3;color:#8a4b00;font-weight:600}
+    .rule{margin-top:16px;display:inline-flex;gap:8px;align-items:center;padding:10px 14px;border-radius:12px;background:rgba(145,10,103,.18);border:1px solid #910A67;color:#ffd89a;font-weight:600}
     .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:18px}
     .stat .label{color:var(--muted);font-size:13px}.stat .value{font-size:32px;font-weight:700;margin-top:8px;letter-spacing:-.02em}
     .stat .sub{color:var(--muted);font-size:12px;margin-top:8px}
-    .barwrap{margin-top:12px;height:10px;background:#eef1f4;border-radius:999px;overflow:hidden;border:1px solid #e6e7e9}
-    .bar{display:flex;height:100%}.bar .p{background:#34a853}.bar .f{background:#ea4335}.bar .u{background:#fbbc04}
+    .barwrap{margin-top:12px;height:10px;background:#1a0835;border-radius:999px;overflow:hidden;border:1px solid #5a1a6a}
+    .bar{display:flex;height:100%}.bar .p{background:#4ade80}.bar .f{background:#fb7185}.bar .u{background:#fbbf24}
     .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
     .panel h3{margin:0 0 14px;font-size:17px;font-weight:600}
-    table{width:100%;border-collapse:collapse} th,td{padding:11px 8px;border-bottom:1px solid #eceef1;text-align:left;font-size:13px;vertical-align:top}
+    table{width:100%;border-collapse:collapse} th,td{padding:11px 8px;border-bottom:1px solid #5a1a6a;text-align:left;font-size:13px;vertical-align:top}
     th{color:var(--muted);font-weight:500}
     .badge{display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:600}
-    .PASS{background:#e6f4ea;color:var(--green)} .FAIL{background:#fce8e6;color:var(--red)} .UNKNOWN{background:#fef7e0;color:var(--amber)}
+    .PASS{background:rgba(74,222,128,.16);color:#9af0b8} .FAIL{background:rgba(251,113,133,.16);color:#ffb3c2} .UNKNOWN{background:rgba(251,191,36,.14);color:#ffd89a}
     label{display:block;margin:8px 0 6px;color:var(--muted);font-size:12px}
-    input,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #dadce0;background:#fff;color:var(--text);font-size:14px}
+    input,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #dadce0;background:rgba(60,7,83,.35);color:var(--text);font-size:14px}
     input:focus,select:focus{outline:none;border-color:#8ab4f8;box-shadow:0 0 0 4px rgba(26,115,232,.08)}
     .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
     .msg{margin-bottom:16px;padding:12px 14px;border-radius:12px;background:#e6f4ea;border:1px solid #cfe8d6;color:#137333}
@@ -104,9 +104,9 @@
             <div class="u" style="width:{{ (counts.UNKNOWN / total * 100)|round(1) }}%"></div>
           </div></div>
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px">
-            <div><div class="muted" style="font-size:12px">PASS</div><div style="font-size:22px;font-weight:700;color:#188038">{{ counts.PASS }}</div></div>
-            <div><div class="muted" style="font-size:12px">FAIL</div><div style="font-size:22px;font-weight:700;color:#d93025">{{ counts.FAIL }}</div></div>
-            <div><div class="muted" style="font-size:12px">UNKNOWN</div><div style="font-size:22px;font-weight:700;color:#b06000">{{ counts.UNKNOWN }}</div></div>
+            <div><div class="muted" style="font-size:12px">PASS</div><div style="font-size:22px;font-weight:700;color:#9af0b8">{{ counts.PASS }}</div></div>
+            <div><div class="muted" style="font-size:12px">FAIL</div><div style="font-size:22px;font-weight:700;color:#ffb3c2">{{ counts.FAIL }}</div></div>
+            <div><div class="muted" style="font-size:12px">UNKNOWN</div><div style="font-size:22px;font-weight:700;color:#ffd89a">{{ counts.UNKNOWN }}</div></div>
           </div>
           <p class="muted" style="margin:14px 0 0;font-size:12px">Based on findings stored in this workspace.</p>
         </div>
@@ -115,8 +115,8 @@
       <div class="stats">
         <div class="panel stat"><div class="label">Projects</div><div class="value">{{ projects|length }}</div><div class="sub">Targets under verification</div></div>
         <div class="panel stat"><div class="label">Total findings</div><div class="value">{{ counts.TOTAL }}</div><div class="sub">Evidence-backed results</div></div>
-        <div class="panel stat"><div class="label">Verified PASS</div><div class="value" style="color:#188038">{{ counts.PASS }}</div><div class="sub">Proven checks</div></div>
-        <div class="panel stat"><div class="label">Needs proof / fix</div><div class="value" style="color:#b06000">{{ counts.FAIL + counts.UNKNOWN }}</div><div class="sub">FAIL + UNKNOWN</div></div>
+        <div class="panel stat"><div class="label">Verified PASS</div><div class="value" style="color:#9af0b8">{{ counts.PASS }}</div><div class="sub">Proven checks</div></div>
+        <div class="panel stat"><div class="label">Needs proof / fix</div><div class="value" style="color:#ffd89a">{{ counts.FAIL + counts.UNKNOWN }}</div><div class="sub">FAIL + UNKNOWN</div></div>
       </div>
 
       {% if user.role == "admin" %}
@@ -149,7 +149,7 @@
         <div class="panel span2">
           <h3>Run security checks</h3>
           <div class="grid" style="gap:14px">
-            <div style="padding:14px;border:1px solid var(--line);border-radius:16px;background:#fbfcfe">
+            <div style="padding:14px;border:1px solid var(--line);border-radius:16px;background:rgba(20,5,45,.45)">
               <div style="font-weight:600;margin-bottom:6px">Real local checks</div>
               <div class="muted" style="font-size:13px;margin-bottom:10px">Run built-in BOLA, race, cache, and GraphQL evidence checks.</div>
               <form method="post" action="/admin/run-real-demo">
@@ -159,7 +159,7 @@
                 <div class="actions"><button class="btn" type="submit">Run real local checks</button></div>
               </form>
             </div>
-            <div style="padding:14px;border:1px solid var(--line);border-radius:16px;background:#fbfcfe">
+            <div style="padding:14px;border:1px solid var(--line);border-radius:16px;background:rgba(20,5,45,.45)">
               <div style="font-weight:600;margin-bottom:6px">Deployed URL checks</div>
               <div class="muted" style="font-size:13px;margin-bottom:10px">Test a running app (local or deployed) and save evidence.</div>
               <form method="post" action="/admin/run-deployed">
