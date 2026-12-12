@@ -342,6 +342,12 @@ def how_to_use(request: Request, session: Session = Depends(get_session)):
     user = require_user(request, session)
     return templates.TemplateResponse("how_to_use.html", {"request": request, "user": user})
 
+@app.get("/bugs")
+def bugs(request: Request, session: Session = Depends(get_session)):
+    user = require_user(request, session)
+    return templates.TemplateResponse("bugs.html", {"request": request, "user": user})
+
+
 @app.get("/solutions")
 def solutions(request: Request, session: Session = Depends(get_session)):
     user = require_user(request, session)
