@@ -1,0 +1,1092 @@
+{
+  "project_id": 1,
+  "total": 120,
+  "summary": {
+    "PASS": 16,
+    "FAIL": 0,
+    "UNKNOWN": 104,
+    "NOT_RUN": 0
+  },
+  "items": [
+    {
+      "id": 1,
+      "category": "SAST/Static",
+      "title": "Real vuln false negatives",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 2,
+      "category": "SAST/Static",
+      "title": "Vulnerable commits undetected",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 3,
+      "category": "SAST/Static",
+      "title": "False positive noise",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 4,
+      "category": "SAST/Static",
+      "title": "Auth flow miss across endpoints",
+      "mode": "auto",
+      "status": "PASS",
+      "evidence": "Local automated check executed: BOLA/AuthZ check",
+      "notes": ""
+    },
+    {
+      "id": 5,
+      "category": "SAST/Static",
+      "title": "Taint not policy correctness",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 6,
+      "category": "SAST/Static",
+      "title": "Rule brittleness",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 7,
+      "category": "SAST/Static",
+      "title": "Low combined coverage",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 8,
+      "category": "SAST/Static",
+      "title": "Build/model blind spots",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 9,
+      "category": "SAST/Static",
+      "title": "Sanitizer/model errors",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 10,
+      "category": "SAST/Static",
+      "title": "Clean-scan false confidence",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 11,
+      "category": "DAST/Crawler",
+      "title": "Functional authZ unverifiable",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 12,
+      "category": "DAST/Crawler",
+      "title": "IDOR/BOLA unreliable detection",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 13,
+      "category": "DAST/Crawler",
+      "title": "Ownership/context unknown",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 14,
+      "category": "DAST/Crawler",
+      "title": "Single-session misses cross-user access",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 15,
+      "category": "DAST/Crawler",
+      "title": "Stateful workflow gaps",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 16,
+      "category": "DAST/Crawler",
+      "title": "SPA/GraphQL crawl gaps",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 17,
+      "category": "DAST/Crawler",
+      "title": "Auth barriers reduce coverage",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 18,
+      "category": "DAST/Crawler",
+      "title": "OOB/business oracle missing",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 19,
+      "category": "API/Contract",
+      "title": "Schema-valid but unauthorized",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 20,
+      "category": "API/Contract",
+      "title": "BOLA/BFLA/BOPLA confusion",
+      "mode": "auto",
+      "status": "PASS",
+      "evidence": "Local automated check executed: BOLA/AuthZ check",
+      "notes": ""
+    },
+    {
+      "id": 21,
+      "category": "API/Contract",
+      "title": "Secondary identifier trust",
+      "mode": "auto",
+      "status": "PASS",
+      "evidence": "Local automated check executed: BOLA/AuthZ check",
+      "notes": ""
+    },
+    {
+      "id": 22,
+      "category": "API/Contract",
+      "title": "Method/verb drift",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 23,
+      "category": "API/Contract",
+      "title": "Version/shadow endpoint drift",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 24,
+      "category": "API/Contract",
+      "title": "Mass assignment/BOPLA",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 25,
+      "category": "API/Contract",
+      "title": "Nested relation not validated",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 26,
+      "category": "API/Contract",
+      "title": "Async second-order leaks",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 27,
+      "category": "GraphQL",
+      "title": "Global/node ID enumeration",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 28,
+      "category": "GraphQL",
+      "title": "node() resolver auth missing",
+      "mode": "auto",
+      "status": "PASS",
+      "evidence": "Local automated check executed: GraphQL auth/batching check (demo)",
+      "notes": ""
+    },
+    {
+      "id": 29,
+      "category": "GraphQL",
+      "title": "Alias batching abuse",
+      "mode": "auto",
+      "status": "PASS",
+      "evidence": "Local automated check executed: GraphQL auth/batching check (demo)",
+      "notes": ""
+    },
+    {
+      "id": 30,
+      "category": "GraphQL",
+      "title": "Array batching bypass",
+      "mode": "auto",
+      "status": "PASS",
+      "evidence": "Local automated check executed: GraphQL auth/batching check (demo)",
+      "notes": ""
+    },
+    {
+      "id": 31,
+      "category": "GraphQL",
+      "title": "Nested edge unauthorized",
+      "mode": "auto",
+      "status": "PASS",
+      "evidence": "Local automated check executed: GraphQL auth/batching check (demo)",
+      "notes": ""
+    },
+    {
+      "id": 32,
+      "category": "GraphQL",
+      "title": "Schema/metadata overexposure",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 33,
+      "category": "GraphQL",
+      "title": "Batched mutations abuse",
+      "mode": "auto",
+      "status": "PASS",
+      "evidence": "Local automated check executed: GraphQL auth/batching check (demo)",
+      "notes": ""
+    },
+    {
+      "id": 34,
+      "category": "WAF/WAAP/CDN",
+      "title": "Parser discrepancy bypass",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 35,
+      "category": "WAF/WAAP/CDN",
+      "title": "Protocol-level evasion",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 36,
+      "category": "WAF/WAAP/CDN",
+      "title": "Origin directly reachable",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 37,
+      "category": "WAF/WAAP/CDN",
+      "title": "Ineffective WAF config",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 38,
+      "category": "WAF/WAAP/CDN",
+      "title": "Encoding/normalization mismatch",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 39,
+      "category": "WAF/WAAP/CDN",
+      "title": "Ruleset grammar gaps",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 40,
+      "category": "WAF/WAAP/CDN",
+      "title": "Request smuggling/desync",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 41,
+      "category": "WAF/WAAP/CDN",
+      "title": "Inspection size limit bypass",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 42,
+      "category": "WAF/WAAP/CDN",
+      "title": "Header/IP trust mistakes",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 43,
+      "category": "WAF/WAAP/CDN",
+      "title": "Virtual patch treated as fix",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 44,
+      "category": "Cache/Proxy",
+      "title": "Web cache deception",
+      "mode": "auto",
+      "status": "PASS",
+      "evidence": "Local automated check executed: Cache safety check",
+      "notes": ""
+    },
+    {
+      "id": 45,
+      "category": "Cache/Proxy",
+      "title": "Large-scale WCD impact",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 46,
+      "category": "Cache/Proxy",
+      "title": "Cache poisoning unkeyed inputs",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 47,
+      "category": "Cache/Proxy",
+      "title": "Cache key missing tenant/user",
+      "mode": "auto",
+      "status": "PASS",
+      "evidence": "Local automated check executed: Cache safety check",
+      "notes": ""
+    },
+    {
+      "id": 48,
+      "category": "Cache/Proxy",
+      "title": "Error/redirect caching",
+      "mode": "auto",
+      "status": "PASS",
+      "evidence": "Local automated check executed: Cache safety check",
+      "notes": ""
+    },
+    {
+      "id": 49,
+      "category": "Cache/Proxy",
+      "title": "Cache normalization mismatch",
+      "mode": "auto",
+      "status": "PASS",
+      "evidence": "Local automated check executed: Cache safety check",
+      "notes": ""
+    },
+    {
+      "id": 50,
+      "category": "Race/TOCTOU",
+      "title": "Check-then-act race",
+      "mode": "auto",
+      "status": "PASS",
+      "evidence": "Local automated check executed: Race/Idempotency check",
+      "notes": ""
+    },
+    {
+      "id": 51,
+      "category": "Race/TOCTOU",
+      "title": "Duplicate redemption race",
+      "mode": "auto",
+      "status": "PASS",
+      "evidence": "Local automated check executed: Race/Idempotency check",
+      "notes": ""
+    },
+    {
+      "id": 52,
+      "category": "Race/TOCTOU",
+      "title": "Limit bypass race",
+      "mode": "auto",
+      "status": "PASS",
+      "evidence": "Local automated check executed: Race/Idempotency check",
+      "notes": ""
+    },
+    {
+      "id": 53,
+      "category": "Race/TOCTOU",
+      "title": "Financial race abuse",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 54,
+      "category": "Race/TOCTOU",
+      "title": "Workflow TOCTOU",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 55,
+      "category": "Race/TOCTOU",
+      "title": "Sequential-test blind spot",
+      "mode": "auto",
+      "status": "PASS",
+      "evidence": "Local automated check executed: Race/Idempotency check",
+      "notes": ""
+    },
+    {
+      "id": 56,
+      "category": "Auth/Session/JWT/SSO",
+      "title": "JWT validation flaws",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 57,
+      "category": "Auth/Session/JWT/SSO",
+      "title": "JWT kid/key abuse",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 58,
+      "category": "Auth/Session/JWT/SSO",
+      "title": "OAuth redirect/state/nonce weakness",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 59,
+      "category": "Auth/Session/JWT/SSO",
+      "title": "Unsafe account linking",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 60,
+      "category": "Auth/Session/JWT/SSO",
+      "title": "Session fixation",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 61,
+      "category": "Auth/Session/JWT/SSO",
+      "title": "Incomplete revocation",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 62,
+      "category": "Auth/Session/JWT/SSO",
+      "title": "MFA bypass alternate flow",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 63,
+      "category": "Auth/Session/JWT/SSO",
+      "title": "Weak reset tokens",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 64,
+      "category": "Access Lifecycle",
+      "title": "Deleted/archived access",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 65,
+      "category": "Access Lifecycle",
+      "title": "Revoked share still works",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 66,
+      "category": "Access Lifecycle",
+      "title": "Old artifact access",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 67,
+      "category": "Access Lifecycle",
+      "title": "Stale transfer perms",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 68,
+      "category": "Access Lifecycle",
+      "title": "Disabled user active session",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 69,
+      "category": "Access Lifecycle",
+      "title": "Alternate path vuln remains",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 70,
+      "category": "Access Lifecycle",
+      "title": "Read-only bypass",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 71,
+      "category": "Business Logic",
+      "title": "Workflow step skip",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 72,
+      "category": "Business Logic",
+      "title": "Numeric abuse",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 73,
+      "category": "Business Logic",
+      "title": "Coupon/voucher abuse",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 74,
+      "category": "Business Logic",
+      "title": "Refund abuse",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 75,
+      "category": "Business Logic",
+      "title": "Entitlement bypass",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 76,
+      "category": "Business Logic",
+      "title": "Trial/reset abuse",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 77,
+      "category": "Business Logic",
+      "title": "Weak state machine",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 78,
+      "category": "Input/Parser/Execution",
+      "title": "Query injection variants",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 79,
+      "category": "Input/Parser/Execution",
+      "title": "SSTI",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 80,
+      "category": "Input/Parser/Execution",
+      "title": "Command injection",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 81,
+      "category": "Input/Parser/Execution",
+      "title": "XXE/deserialization",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 82,
+      "category": "Input/Parser/Execution",
+      "title": "SSRF",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 83,
+      "category": "Input/Parser/Execution",
+      "title": "Upload confusion/polyglot",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 84,
+      "category": "Input/Parser/Execution",
+      "title": "Zip slip/path traversal",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 85,
+      "category": "Input/Parser/Execution",
+      "title": "DOM sink/client-side gaps",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 86,
+      "category": "Fuzzing Limits",
+      "title": "Crash-only oracle",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 87,
+      "category": "Fuzzing Limits",
+      "title": "No invariant oracle",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 88,
+      "category": "Fuzzing Limits",
+      "title": "Stateful fuzz gap",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 89,
+      "category": "Fuzzing Limits",
+      "title": "Harness mismatch",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 90,
+      "category": "Fuzzing Limits",
+      "title": "Coverage myth",
+      "mode": "auto",
+      "status": "UNKNOWN",
+      "evidence": "Auto-check not yet implemented for this specific case; requires target-specific runner",
+      "notes": ""
+    },
+    {
+      "id": 91,
+      "category": "Supply Chain/CI-CD",
+      "title": "Known CVE only blind spot",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 92,
+      "category": "Supply Chain/CI-CD",
+      "title": "Dependency confusion",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 93,
+      "category": "Supply Chain/CI-CD",
+      "title": "Typosquat/maintainer takeover",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 94,
+      "category": "Supply Chain/CI-CD",
+      "title": "Transitive dependency confusion",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 95,
+      "category": "Supply Chain/CI-CD",
+      "title": "Build-time injection",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 96,
+      "category": "Supply Chain/CI-CD",
+      "title": "CI script compromise",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 97,
+      "category": "Supply Chain/CI-CD",
+      "title": "Pipeline poisoning/mutable CI",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 98,
+      "category": "Supply Chain/CI-CD",
+      "title": "Missing provenance/signatures",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 99,
+      "category": "Secrets/Config/Cloud/Runtime",
+      "title": "Secret miss/FP/remnants",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 100,
+      "category": "Secrets/Config/Cloud/Runtime",
+      "title": "Secrets not rotated",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 101,
+      "category": "Secrets/Config/Cloud/Runtime",
+      "title": "Over-broad credentials",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 102,
+      "category": "Secrets/Config/Cloud/Runtime",
+      "title": "Config/app gap",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 103,
+      "category": "Secrets/Config/Cloud/Runtime",
+      "title": "Drift/exceptions",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 104,
+      "category": "Secrets/Config/Cloud/Runtime",
+      "title": "Runtime partial controls",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 105,
+      "category": "Secrets/Config/Cloud/Runtime",
+      "title": "Missing telemetry",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 106,
+      "category": "Secrets/Config/Cloud/Runtime",
+      "title": "Alert fatigue",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 107,
+      "category": "Process/Pentest",
+      "title": "Time-boxed testing",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 108,
+      "category": "Process/Pentest",
+      "title": "Scope limits",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 109,
+      "category": "Process/Pentest",
+      "title": "Noise/variance",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 110,
+      "category": "Process/Pentest",
+      "title": "Fix delay",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 111,
+      "category": "Process/Pentest",
+      "title": "No regression",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 112,
+      "category": "Process/Pentest",
+      "title": "Forever exceptions",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 113,
+      "category": "Process/Pentest",
+      "title": "Metric gaming",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 114,
+      "category": "AI Security Automation",
+      "title": "AI hallucinated findings",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 115,
+      "category": "AI Security Automation",
+      "title": "No exploit proof",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 116,
+      "category": "AI Security Automation",
+      "title": "AI context miss",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 117,
+      "category": "AI Security Automation",
+      "title": "Prompt/tool injection risk",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 118,
+      "category": "AI Security Automation",
+      "title": "Unsafe AI actions",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 119,
+      "category": "AI Security Automation",
+      "title": "AI pattern bias",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    },
+    {
+      "id": 120,
+      "category": "AI Security Automation",
+      "title": "AI false assurance",
+      "mode": "connector",
+      "status": "UNKNOWN",
+      "evidence": "Connector/target config required (tool/scope/env) before real evidence",
+      "notes": ""
+    }
+  ]
+}

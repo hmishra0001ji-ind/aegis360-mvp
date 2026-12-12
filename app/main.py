@@ -11,6 +11,7 @@ from .core.security import verify_password, create_session, read_session, create
 from .core.config import settings
 from .services.runners import run_bola_demo, run_race_demo, run_cache_demo, run_graphql_demo
 from .services.real_runners import run_all_real_tests
+from .services.coverage import run_coverage
 
 app = FastAPI(title="Aegis-360 MVP", version="0.3.0")
 templates = Jinja2Templates(directory="app/templates")
@@ -312,6 +313,14 @@ def ci_gate(payload: CiGateIn, session: Session = Depends(get_session)):
     if decision["decision"] == "PASS" and pass_count < payload.min_pass_count:
         decision = {"decision": "BLOCK", "reason": f"not enough PASS findings ({pass_count}/{payload.min_pass_count})"}
     return {"project_id": payload.project_id, "version": payload.version, "statuses": statuses, **decision}
+
+@app.post("/coverage/run")
+def coverage_run(project_id: int, request: Request, session: Session = Depends(get_session)):
+    require_admin(request, session)
+    project = session.get(Project, project_id)
+    if not project:
+        raise HTTPException(status_code=404, detail="Project not found")
+    return run_coverage(session, project_id)
 
 
 @app.get("/report.json")
