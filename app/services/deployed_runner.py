@@ -29,8 +29,9 @@ def run_deployed_target_checks(session: Session, project_id: int, base_url: str,
             results.append(_save(session, project_id, "HTTPS enforced (base URL)", "PASS" if is_https else "FAIL", "high", f"base_url_https={is_https}. Fix: enforce HTTPS redirect + HSTS.", [("url", base)]))
 
             # security headers
-            xcto = headers.get("x-content-type-options")
-            results.append(_save(session, project_id, "X-Content-Type-Options header", "PASS" if xcto == "nosniff" else "FAIL", "medium", f"x-content-type-options={xcto}. Fix: set X-Content-Type-Options: nosniff.", [("header", str(xcto))]))
+            xcto = headers.get("x-content-type-options", "")
+            xcto_ok = "nosniff" in xcto.lower()
+            results.append(_save(session, project_id, "X-Content-Type-Options header", "PASS" if xcto_ok else "FAIL", "medium", f"x-content-type-options={xcto}. Fix: set X-Content-Type-Options: nosniff.", [("header", str(xcto))]))
 
             xfo = headers.get("x-frame-options")
             csp = headers.get("content-security-policy", "")
@@ -53,8 +54,10 @@ def run_deployed_target_checks(session: Session, project_id: int, base_url: str,
 
             server = headers.get("server", "")
             powered = headers.get("x-powered-by", "")
-            leak = bool(server or powered)
-            results.append(_save(session, project_id, "Server version leak headers", "FAIL" if leak else "PASS", "low", f"server={server} x-powered-by={powered}. Fix: hide server version headers.", [("server", server), ("x-powered-by", powered)]))
+            leak = bool(powered) or any(ch.isdigit() for ch in server)
+            status = "FAIL" if leak else ("UNKNOWN" if server else "PASS")
+            details = f"server={server} x-powered-by={powered}. Fix: hide version banners."
+            results.append(_save(session, project_id, "Server version leak headers", status, "low", details, [("server", server), ("x-powered-by", powered)]))
 
         except Exception as e:
             results.append(_save(session, project_id, "Deployed target health check", "FAIL", "high", f"error: {e}", [("error", str(e))]))
@@ -63,10 +66,15 @@ def run_deployed_target_checks(session: Session, project_id: int, base_url: str,
         if protected_path:
             try:
                 r = client.get(base + protected_path)
-                ok = r.status_code in (401, 403)
-                status = "PASS" if ok else "FAIL"
-                details = f"GET {protected_path} without auth -> {r.status_code} (expected 401/403)"
-                details2 = details + (" Fix: enforce auth middleware (401/403 for unauthenticated)." if status=='FAIL' else ""); results.append(_save(session, project_id, "Deployed protected endpoint auth check", status, "high", details2, [("request", f"GET {base+protected_path} no auth"), ("response_status", str(r.status_code))]))
+                if r.status_code in (401, 403):
+                    status, details = "PASS", f"GET {protected_path} without auth -> {r.status_code} (protected)"
+                elif r.status_code == 404:
+                    status, details = "UNKNOWN", f"GET {protected_path} -> 404 (endpoint not found; provide real protected path)"
+                elif r.status_code == 200:
+                    status, details = "FAIL", f"GET {protected_path} without auth -> 200 (expected 401/403). Fix: enforce auth."
+                else:
+                    status, details = "UNKNOWN", f"GET {protected_path} without auth -> {r.status_code} (manual review needed)"
+                results.append(_save(session, project_id, "Deployed protected endpoint auth check", status, "high", details, [("request", f"GET {base+protected_path} no auth"), ("response_status", str(r.status_code))]))
             except Exception as e:
                 results.append(_save(session, project_id, "Deployed protected endpoint auth check", "UNKNOWN", "high", f"error: {e}", [("error", str(e))]))
 
