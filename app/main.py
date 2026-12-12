@@ -337,6 +337,22 @@ def coverage_run(project_id: int, request: Request, session: Session = Depends(g
         raise HTTPException(status_code=404, detail="Project not found")
     return run_coverage(session, project_id)
 
+@app.get("/solutions")
+def solutions(request: Request, session: Session = Depends(get_session)):
+    user = require_user(request, session)
+    import json
+    from pathlib import Path
+    data = json.loads(Path('data/solutions_120.json').read_text(encoding='utf-8'))
+    q = (request.query_params.get('q') or '').lower().strip()
+    status = (request.query_params.get('status') or '').upper().strip()
+    if q:
+        data = [x for x in data if q in x['title'].lower() or q in x['category'].lower() or q in str(x['id'])]
+    if status:
+        # no stored status here; keep filter hook
+        pass
+    return templates.TemplateResponse("solutions.html", {"request": request, "user": user, "items": data, "q": q, "total": len(data), "csrf_token": create_csrf_token()})
+
+
 @app.post("/admin/run-deployed")
 def admin_run_deployed(request: Request, project_id: int = Form(...), base_url: str = Form(...), health_path: str = Form('/'), protected_path: str = Form(''), public_cache_path: str = Form(''), csrf_token: str = Form(''), session: Session = Depends(get_session)):
     user = require_admin(request, session); csrf_or_400(csrf_token)
