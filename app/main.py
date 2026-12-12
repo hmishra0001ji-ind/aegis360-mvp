@@ -1,4 +1,4 @@
-from fastapi import FastAPI, Depends, Request, Form, HTTPException
+﻿from fastapi import FastAPI, Depends, Request, Form, HTTPException
 from fastapi.responses import HTMLResponse, RedirectResponse, JSONResponse
 from fastapi.templating import Jinja2Templates
 from sqlmodel import Session, select
@@ -19,6 +19,9 @@ LOGIN_ATTEMPTS: dict[str, list[datetime]] = {}
 @app.on_event("startup")
 def on_startup():
     init_db()
+
+# ensure DB exists for script/test contexts
+init_db()
 
 
 @app.middleware("http")
@@ -316,3 +319,4 @@ def report_json(request: Request, session: Session = Depends(get_session)):
         "findings": [f.model_dump() for f in findings],
         "evidence": [e.model_dump() for e in evidence],
     })
+

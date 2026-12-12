@@ -3,7 +3,7 @@ from passlib.context import CryptContext
 from .config import settings
 import secrets
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+pwd_context = CryptContext(schemes=["pbkdf2_sha256"], deprecated="auto")
 serializer = URLSafeSerializer(settings.SECRET_KEY, salt="session")
 csrf_serializer = URLSafeSerializer(settings.SECRET_KEY, salt="csrf")
 
