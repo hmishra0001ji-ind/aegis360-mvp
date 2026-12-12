@@ -26,20 +26,20 @@ def run_deployed_target_checks(session: Session, project_id: int, base_url: str,
 
             # HTTPS
             is_https = base.lower().startswith("https://")
-            results.append(_save(session, project_id, "HTTPS enforced (base URL)", "PASS" if is_https else "FAIL", "high", f"base_url_https={is_https}", [("url", base)]))
+            results.append(_save(session, project_id, "HTTPS enforced (base URL)", "PASS" if is_https else "FAIL", "high", f"base_url_https={is_https}. Fix: enforce HTTPS redirect + HSTS.", [("url", base)]))
 
             # security headers
             xcto = headers.get("x-content-type-options")
-            results.append(_save(session, project_id, "X-Content-Type-Options header", "PASS" if xcto == "nosniff" else "FAIL", "medium", f"x-content-type-options={xcto}", [("header", str(xcto))]))
+            results.append(_save(session, project_id, "X-Content-Type-Options header", "PASS" if xcto == "nosniff" else "FAIL", "medium", f"x-content-type-options={xcto}. Fix: set X-Content-Type-Options: nosniff.", [("header", str(xcto))]))
 
             xfo = headers.get("x-frame-options")
             csp = headers.get("content-security-policy", "")
             clickjack = bool(xfo) or ("frame-ancestors" in csp.lower())
-            results.append(_save(session, project_id, "Clickjacking protection header", "PASS" if clickjack else "FAIL", "medium", f"x-frame-options={xfo} csp_frame_ancestors={'frame-ancestors' in csp.lower()}", [("header", str(xfo)), ("csp", csp[:200])]))
+            results.append(_save(session, project_id, "Clickjacking protection header", "PASS" if clickjack else "FAIL", "medium", f"x-frame-options={xfo} csp_frame_ancestors={'frame-ancestors' in csp.lower()}. Fix: add X-Frame-Options: DENY or CSP frame-ancestors.", [("header", str(xfo)), ("csp", csp[:200])]))
 
             hsts = headers.get("strict-transport-security")
             if is_https:
-                results.append(_save(session, project_id, "HSTS header (HTTPS)", "PASS" if hsts else "FAIL", "medium", f"hsts={hsts}", [("header", str(hsts))]))
+                results.append(_save(session, project_id, "HSTS header (HTTPS)", "PASS" if hsts else "FAIL", "medium", f"hsts={hsts}. Fix: add Strict-Transport-Security header.", [("header", str(hsts))]))
             else:
                 results.append(_save(session, project_id, "HSTS header (HTTPS)", "UNKNOWN", "medium", "Target not HTTPS; HSTS not evaluated", [("url", base)]))
 
@@ -54,7 +54,7 @@ def run_deployed_target_checks(session: Session, project_id: int, base_url: str,
             server = headers.get("server", "")
             powered = headers.get("x-powered-by", "")
             leak = bool(server or powered)
-            results.append(_save(session, project_id, "Server version leak headers", "FAIL" if leak else "PASS", "low", f"server={server} x-powered-by={powered}", [("server", server), ("x-powered-by", powered)]))
+            results.append(_save(session, project_id, "Server version leak headers", "FAIL" if leak else "PASS", "low", f"server={server} x-powered-by={powered}. Fix: hide server version headers.", [("server", server), ("x-powered-by", powered)]))
 
         except Exception as e:
             results.append(_save(session, project_id, "Deployed target health check", "FAIL", "high", f"error: {e}", [("error", str(e))]))
@@ -66,7 +66,7 @@ def run_deployed_target_checks(session: Session, project_id: int, base_url: str,
                 ok = r.status_code in (401, 403)
                 status = "PASS" if ok else "FAIL"
                 details = f"GET {protected_path} without auth -> {r.status_code} (expected 401/403)"
-                results.append(_save(session, project_id, "Deployed protected endpoint auth check", status, "high", details, [("request", f"GET {base+protected_path} no auth"), ("response_status", str(r.status_code))]))
+                details2 = details + (" Fix: enforce auth middleware (401/403 for unauthenticated)." if status=='FAIL' else ""); results.append(_save(session, project_id, "Deployed protected endpoint auth check", status, "high", details2, [("request", f"GET {base+protected_path} no auth"), ("response_status", str(r.status_code))]))
             except Exception as e:
                 results.append(_save(session, project_id, "Deployed protected endpoint auth check", "UNKNOWN", "high", f"error: {e}", [("error", str(e))]))
 
