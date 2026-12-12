@@ -22,6 +22,40 @@ def run_deployed_target_checks(session: Session, project_id: int, base_url: str,
             status = "PASS" if r.status_code < 500 else "FAIL"
             details = f"GET {health_path} -> {r.status_code}"
             results.append(_save(session, project_id, "Deployed target health check", status, "medium", details, [("request", f"GET {base+health_path}"), ("response", details)]))
+            headers = {k.lower(): v for k, v in r.headers.items()}
+
+            # HTTPS
+            is_https = base.lower().startswith("https://")
+            results.append(_save(session, project_id, "HTTPS enforced (base URL)", "PASS" if is_https else "FAIL", "high", f"base_url_https={is_https}", [("url", base)]))
+
+            # security headers
+            xcto = headers.get("x-content-type-options")
+            results.append(_save(session, project_id, "X-Content-Type-Options header", "PASS" if xcto == "nosniff" else "FAIL", "medium", f"x-content-type-options={xcto}", [("header", str(xcto))]))
+
+            xfo = headers.get("x-frame-options")
+            csp = headers.get("content-security-policy", "")
+            clickjack = bool(xfo) or ("frame-ancestors" in csp.lower())
+            results.append(_save(session, project_id, "Clickjacking protection header", "PASS" if clickjack else "FAIL", "medium", f"x-frame-options={xfo} csp_frame_ancestors={'frame-ancestors' in csp.lower()}", [("header", str(xfo)), ("csp", csp[:200])]))
+
+            hsts = headers.get("strict-transport-security")
+            if is_https:
+                results.append(_save(session, project_id, "HSTS header (HTTPS)", "PASS" if hsts else "FAIL", "medium", f"hsts={hsts}", [("header", str(hsts))]))
+            else:
+                results.append(_save(session, project_id, "HSTS header (HTTPS)", "UNKNOWN", "medium", "Target not HTTPS; HSTS not evaluated", [("url", base)]))
+
+            results.append(_save(session, project_id, "CSP header present", "PASS" if csp else "UNKNOWN", "medium", f"csp_present={bool(csp)}", [("csp", csp[:300])]))
+
+            acao = headers.get("access-control-allow-origin", "")
+            acac = headers.get("access-control-allow-credentials", "")
+            cors_bad = acao == "*" and acac.lower() == "true"
+            cors_status = "FAIL" if cors_bad else ("PASS" if acao else "UNKNOWN")
+            results.append(_save(session, project_id, "CORS misconfiguration check", cors_status, "high", f"acao={acao} acac={acac}", [("acao", acao), ("acac", acac)]))
+
+            server = headers.get("server", "")
+            powered = headers.get("x-powered-by", "")
+            leak = bool(server or powered)
+            results.append(_save(session, project_id, "Server version leak headers", "FAIL" if leak else "PASS", "low", f"server={server} x-powered-by={powered}", [("server", server), ("x-powered-by", powered)]))
+
         except Exception as e:
             results.append(_save(session, project_id, "Deployed target health check", "FAIL", "high", f"error: {e}", [("error", str(e))]))
 
@@ -41,7 +75,6 @@ def run_deployed_target_checks(session: Session, project_id: int, base_url: str,
         try:
             r = client.get(base + path)
             cc = r.headers.get("cache-control", "")
-            # for demo we only report; PASS if header present, UNKNOWN if missing
             if cc:
                 status = "PASS"
                 details = f"GET {path} cache-control={cc}"

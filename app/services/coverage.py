@@ -1,12 +1,13 @@
 import json
 from pathlib import Path
-from sqlmodel import Session
+from sqlmodel import Session, select
 from .real_runners import run_all_real_tests
 from .runners import run_bola_demo, run_race_demo, run_cache_demo, run_graphql_demo
+from ..models import Finding
 
 MATRIX_PATH = Path("data/test_matrix_120.json")
 
-# map some issue IDs to local demo checks we actually execute
+# map issue IDs to checks we actually execute (local demo or deployed-target)
 AUTO_MAP = {
     4: "BOLA/AuthZ check",
     20: "BOLA/AuthZ check",
@@ -24,6 +25,17 @@ AUTO_MAP = {
     30: "GraphQL auth/batching check (demo)",
     31: "GraphQL auth/batching check (demo)",
     33: "GraphQL auth/batching check (demo)",
+    11: "Deployed protected endpoint auth check",
+    12: "Deployed protected endpoint auth check",
+    19: "Deployed protected endpoint auth check",
+    34: "CSP header present",
+    35: "CSP header present",
+    36: "HTTPS enforced (base URL)",
+    37: "X-Content-Type-Options header",
+    38: "CSP header present",
+    42: "CORS misconfiguration check",
+    43: "Server version leak headers",
+    105: "Server version leak headers",
 }
 
 
@@ -31,13 +43,18 @@ def load_matrix():
     return json.loads(MATRIX_PATH.read_text(encoding="utf-8"))
 
 
-def run_coverage(session: Session, project_id: int):
+def run_coverage(session: Session, project_id: int, run_local_demo: bool = True):
     matrix = load_matrix()
-    # execute real local runners once
-    real = run_all_real_tests(session, project_id)
-    # also run demo runners
-    demo = [run_bola_demo(session, project_id), run_race_demo(session, project_id), run_cache_demo(session, project_id), run_graphql_demo(session, project_id)]
-    results = {f.title: f.status for f in (real + demo)}
+    results = {}
+    if run_local_demo:
+        for f in run_all_real_tests(session, project_id):
+            results[f.title] = f.status
+        for f in [run_bola_demo(session, project_id), run_race_demo(session, project_id), run_cache_demo(session, project_id), run_graphql_demo(session, project_id)]:
+            results[f.title] = f.status
+
+    # include latest findings from DB (deployed-target/manual runs too)
+    for f in session.exec(select(Finding).where(Finding.project_id == project_id)).all():
+        results[f.title] = f.status
 
     summary = {"PASS": 0, "FAIL": 0, "UNKNOWN": 0, "NOT_RUN": 0}
     out = []
@@ -45,7 +62,7 @@ def run_coverage(session: Session, project_id: int):
         title = AUTO_MAP.get(item["id"])
         if title and title in results:
             status = results[title]
-            evidence = f"Local automated check executed: {title}"
+            evidence = f"Check executed: {title}"
         elif item["mode"] == "auto":
             status = "UNKNOWN"
             evidence = "Auto-check not yet implemented for this specific case; requires target-specific runner"
