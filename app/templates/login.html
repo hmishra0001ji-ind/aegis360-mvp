@@ -2,32 +2,47 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aegis-360 Login</title>
+  <title>Sign in – Aegis-360</title>
   <style>
-    body{font-family:system-ui,Arial,sans-serif;background:#0f172a;color:#e2e8f0;margin:0;display:grid;place-items:center;min-height:100vh}
-    .card{background:#111827;border:1px solid #334155;border-radius:14px;padding:28px;max-width:420px;width:92%;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-    h1{margin:0 0 8px;font-size:28px} p{color:#94a3b8;margin:0 0 18px}
-    label{display:block;margin:12px 0 6px;font-size:14px}
-    input{width:100%;padding:12px;border-radius:10px;border:1px solid #475569;background:#0b1220;color:#e2e8f0}
-    button{margin-top:18px;width:100%;padding:12px;border:0;border-radius:10px;background:#22c55e;color:#052e16;font-weight:700;cursor:pointer}
-    .err{background:#7f1d1d;color:#fecaca;padding:10px;border-radius:8px;margin-bottom:12px}
-    .muted{font-size:12px;color:#94a3b8;margin-top:14px}
+    :root{--blue:#1a73e8;--blue-hover:#1765cc;--text:#202124;--muted:#5f6368;--border:#dadce0;--bg:#fff;--surface:#fff;}
+    *{box-sizing:border-box} body{margin:0;font-family:Roboto,Arial,sans-serif;background:#f8f9fa;color:var(--text);min-height:100vh;display:grid;place-items:center;padding:24px}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:28px;padding:48px 40px 36px;width:100%;max-width:450px}
+    .logo{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+    .dot{width:14px;height:14px;border-radius:50%;background:var(--blue);box-shadow:18px 0 0 #ea4335,36px 0 0 #fbbc04,54px 0 0 #34a853}
+    .brand{font-size:22px;font-weight:500;margin-left:54px;color:var(--muted)}
+    h1{font-size:32px;font-weight:400;margin:0 0 8px}
+    .sub{color:var(--muted);margin:0 0 24px;font-size:16px}
+    label{display:block;font-size:14px;color:var(--muted);margin:0 0 8px}
+    input{width:100%;padding:14px 16px;border:1px solid var(--border);border-radius:8px;font-size:16px;outline:none;background:#fff}
+    input:focus{border-color:var(--blue);box-shadow:0 0 0 2px rgba(26,115,232,.15)}
+    .field{margin-bottom:18px}
+    .actions{display:flex;justify-content:space-between;align-items:center;margin-top:28px;gap:12px}
+    .btn{background:var(--blue);color:#fff;border:0;padding:10px 24px;border-radius:20px;font-size:14px;font-weight:500;cursor:pointer;min-width:96px}
+    .btn:hover{background:var(--blue-hover);box-shadow:0 1px 2px rgba(0,0,0,.2)}
+    .err{background:#fce8e6;color:#c5221f;padding:12px 14px;border-radius:8px;margin-bottom:18px;font-size:14px}
+    .note{margin-top:28px;color:var(--muted);font-size:12px;line-height:1.5}
+    .footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center}
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Aegis-360</h1>
-    <p>Evidence-gated security verification. Sign in to continue.</p>
-    {% if error %}<div class="err">{{ error }}</div>{% endif %}
-    <form method="post" action="/login">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-      <label>Email</label>
-      <input name="email" type="email" required autocomplete="username">
-      <label>Password</label>
-      <input name="password" type="password" required autocomplete="current-password">
-      <button type="submit">Sign in</button>
-    </form>
-    <div class="muted">Local production-ready MVP. Default admin set via .env.</div>
+  <div>
+    <div class="card">
+      <div class="logo"><div class="dot"></div><div class="brand">Aegis-360</div></div>
+      <h1>Sign in</h1>
+      <p class="sub">Use your admin account to continue to Aegis-360</p>
+      {% if error %}<div class="err">{{ error }}</div>{% endif %}
+      <form method="post" action="/login">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="username" placeholder="you@example.com"></div>
+        <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" required autocomplete="current-password" placeholder="Enter your password"></div>
+        <div class="actions">
+          <span style="color:var(--muted);font-size:14px">Local secure workspace</span>
+          <button class="btn" type="submit">Next</button>
+        </div>
+      </form>
+      <div class="note">Evidence-gated security verification. Unknown = Block.</div>
+    </div>
+    <div class="footer">Aegis-360 • Local production-ready MVP</div>
   </div>
 </body>
 </html>
