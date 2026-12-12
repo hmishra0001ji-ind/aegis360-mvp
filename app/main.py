@@ -10,6 +10,7 @@ from .gate import gate_decision, authorize_owner_only
 from .core.security import verify_password, create_session, read_session, create_csrf_token, verify_csrf_token, hash_password
 from .core.config import settings
 from .services.runners import run_bola_demo, run_race_demo, run_cache_demo, run_graphql_demo
+from .services.real_runners import run_all_real_tests
 
 app = FastAPI(title="Aegis-360 MVP", version="0.3.0")
 templates = Jinja2Templates(directory="app/templates")
@@ -211,6 +212,16 @@ def admin_run_demo(request: Request, project_id: int = Form(...), csrf_token: st
     run_graphql_demo(session, project_id)
     audit(session, user.id, "demo_run", f"project={project_id}")
     return RedirectResponse(url="/?msg=Demo+runners+completed", status_code=303)
+
+@app.post("/admin/run-real-demo")
+def admin_run_real_demo(request: Request, project_id: int = Form(...), csrf_token: str = Form(""), session: Session = Depends(get_session)):
+    user = require_admin(request, session); csrf_or_400(csrf_token)
+    project = session.get(Project, project_id)
+    if not project:
+        raise HTTPException(status_code=404, detail="Project not found")
+    run_all_real_tests(session, project_id)
+    audit(session, user.id, "real_demo_run", f"project={project_id}")
+    return RedirectResponse(url="/?msg=Real+HTTP%2FGraphQL%2FRace+tests+completed", status_code=303)
 
 
 # ---------- API (RBAC) ----------
