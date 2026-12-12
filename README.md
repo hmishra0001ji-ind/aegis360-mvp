@@ -1,85 +1,44 @@
 # Aegis-360 MVP — Evidence-Gated Security Verification
 
-> Practical demo: security findings pass only when evidence proves them.  
-> Core rule: `PASS / FAIL / UNKNOWN` → **UNKNOWN = BLOCK** (no silent pass).
+Local, production-ready MVP demo.  
+Core rule: `PASS / FAIL / UNKNOWN` → **UNKNOWN = BLOCK**.
 
-## Why this exists
-Most tools (SAST/DAST/WAF/SCA scanners) are useful but partial. They can miss business-logic/auth/lifecycle gaps or create false confidence.  
-Aegis-360 uses their signals, but makes **evidence** the final gate.
+## Features (MVP)
+- Admin login (session cookie, bcrypt password hash)
+- RBAC (admin/user)
+- Projects / Invariants / Findings / Evidence APIs
+- Gate decision API
+- AuthZ owner-check demo (BOLA/fail-closed)
+- Dashboard UI + API docs
+- Basic audit log, security headers, login rate limit
+- Docker support
 
-## What this MVP proves
-This MVP demonstrates key controls:
-- **Fail-closed authZ** (missing policy => deny)
-- **BOLA/IDOR protection** (owner-only object access)
-- **Idempotency / race-safety concept** (no double action)
-- **Evidence gate** (`UNKNOWN` blocks release)
-
-## Quick start (Windows PowerShell)
+## Quick start (local)
 ```powershell
 cd aegis360-mvp
+copy .env.example .env
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 pytest -q
 uvicorn app.main:app --reload
 ```
+Open:
+- App: http://127.0.0.1:8000
+- API docs: http://127.0.0.1:8000/docs
 
-Open API docs: http://127.0.0.1:8000/docs
+Default admin (from `.env`): `admin@local.test` / `ChangeMe123!`
 
-## Demo (API)
-### 1) Health
-`GET /health`
-
-### 2) Gate blocks unknown (no silent pass)
-`POST /gate`
-```json
-{ "statuses": ["PASS", "UNKNOWN"] }
-```
-Response:
-```json
-{ "decision": "BLOCK", "reason": "UNKNOWN present (no silent pass)" }
+## Docker
+```powershell
+copy .env.example .env
+docker compose up --build
 ```
 
-### 3) BOLA blocked
-`POST /checks/authz-owner`
-```json
-{ "actor_user_id": "u1", "owner_user_id": "u2", "policy_exists": true }
-```
-Response:
-```json
-{ "allowed": false, "reason": "DENY: not owner (BOLA blocked)", "status": "FAIL" }
-```
+## Demo checks
+- `POST /gate` with `{"statuses":["PASS","UNKNOWN"]}` => BLOCK
+- `POST /checks/authz-owner` with different actor/owner => BOLA blocked
+- Missing policy => fail-closed deny
 
-### 4) Missing policy fail-closed
-```json
-{ "actor_user_id": "u1", "owner_user_id": "u1", "policy_exists": false }
-```
-Response: denied (fail-closed).
-
-## PoC Proof (already run)
-Core logic proof (local): **11/11 PASS**  
-See: `docs/poc-proof.md`
-
-## Project structure
-```text
-app/
-  main.py      # FastAPI endpoints
-  models.py    # SQLModel tables
-  db.py        # SQLite setup
-  gate.py      # Evidence gate + authZ logic
-tests/
-  test_gate.py
-  test_api.py
-docs/
-  poc-proof.md
-```
-
-## Roadmap
-- AuthZ/BOLA/BFLA/BOPLA full matrix
-- Race/idempotency test runner
-- Cache/parser/GraphQL verification
-- CI/CD release gate integration
-- Auto regression from findings
-
-## License
-MIT (add LICENSE file if publishing)
+## Evidence
+See `docs/poc-proof.md` (PoC 11/11 PASS for core controls).

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aegis-360 Login</title>
+  <style>
+    body{font-family:system-ui,Arial,sans-serif;background:#0f172a;color:#e2e8f0;margin:0;display:grid;place-items:center;min-height:100vh}
+    .card{background:#111827;border:1px solid #334155;border-radius:14px;padding:28px;max-width:420px;width:92%;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+    h1{margin:0 0 8px;font-size:28px} p{color:#94a3b8;margin:0 0 18px}
+    label{display:block;margin:12px 0 6px;font-size:14px}
+    input{width:100%;padding:12px;border-radius:10px;border:1px solid #475569;background:#0b1220;color:#e2e8f0}
+    button{margin-top:18px;width:100%;padding:12px;border:0;border-radius:10px;background:#22c55e;color:#052e16;font-weight:700;cursor:pointer}
+    .err{background:#7f1d1d;color:#fecaca;padding:10px;border-radius:8px;margin-bottom:12px}
+    .muted{font-size:12px;color:#94a3b8;margin-top:14px}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Aegis-360</h1>
+    <p>Evidence-gated security verification. Sign in to continue.</p>
+    {% if error %}<div class="err">{{ error }}</div>{% endif %}
+    <form method="post" action="/login">
+      <label>Email</label>
+      <input name="email" type="email" required autocomplete="username">
+      <label>Password</label>
+      <input name="password" type="password" required autocomplete="current-password">
+      <button type="submit">Sign in</button>
+    </form>
+    <div class="muted">Local production-ready MVP. Default admin set via .env.</div>
+  </div>
+</body>
+</html>
