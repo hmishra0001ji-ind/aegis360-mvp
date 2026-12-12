@@ -4,29 +4,29 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aegis-360 Dashboard</title>
   <style>
-    :root{--bg:#fbfbfa;--surface:#fff;--surface2:#f7f8fa;--line:#e6e7e9;--text:#1f1f1f;--muted:#5f6368;--blue:#1a73e8;--green:#188038;--red:#d93025;--amber:#b06000;}
-    *{box-sizing:border-box} body{margin:0;font-family:Google Sans,Inter,ui-sans-serif,system-ui,Arial,sans-serif;background:linear-gradient(180deg,#f7f8ff 0%,#fbfbfa 24%);color:var(--text)}
+    :root{--bg:#fbfbfa;--surface:#fff;--surface2:#f7f8fa;--line:#e6e7e9;--text:#1f1f1f;--muted:#5f6368;--blue:#720455;--green:#188038;--red:#d93025;--amber:#910A67;}
+    *{box-sizing:border-box} body{margin:0;font-family:Google Sans,Inter,ui-sans-serif,system-ui,Arial,sans-serif;background:linear-gradient(180deg,#fbf5ff 0%,#fbfbfa 28%);color:var(--text)}
     .app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
     .side{border-right:1px solid var(--line);padding:22px 18px;background:rgba(255,255,255,.8);backdrop-filter:blur(8px)}
     .brand{display:flex;align-items:center;gap:12px;padding:8px 10px;margin-bottom:24px}
-    .mark{width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,#4285f4,#8ab4f8 45%,#c58af9);display:grid;place-items:center;font-weight:700;color:#fff}
+    .mark{width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,#030637,#3C0753 35%,#720455 70%,#910A67);display:grid;place-items:center;font-weight:700;color:#fff}
     .brand h2{margin:0;font-size:20px;font-weight:600}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}
     .nav a{display:flex;align-items:center;gap:10px;padding:12px 12px;border-radius:12px;color:#3c4043;text-decoration:none;margin-bottom:6px;font-size:14px}
-    .nav a.active,.nav a:hover{background:#eef4ff;color:#1967d2}
+    .nav a.active,.nav a:hover{background:#f7edf5;color:#720455}
     .sidecard{margin-top:20px;padding:16px;border:1px solid var(--line);border-radius:18px;background:#fff}
     .sidecard .k{color:var(--muted);font-size:12px}.sidecard .v{font-size:17px;font-weight:600;margin-top:6px}
     .main{padding:24px}
     .top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}
     .top h1{margin:0;font-size:32px;letter-spacing:-.02em;font-weight:600}.top p{margin:6px 0 0;color:var(--muted)}
     .userbox{display:flex;align-items:center;gap:12px}
-    .chip{padding:9px 12px;border-radius:999px;background:#eef4ff;border:1px solid #dfe8fb;color:#1967d2;font-size:13px;font-weight:500}
+    .chip{padding:9px 12px;border-radius:999px;background:#f7edf5;border:1px solid #ecd6e5;color:#720455;font-size:13px;font-weight:500}
     .btn{background:var(--blue);color:#fff;border:0;padding:11px 16px;border-radius:12px;font-weight:600;cursor:pointer;font-size:14px}
-    .btn:hover{background:#1765cc}
+    .btn:hover{background:#910A67}
     .btn-ghost{background:#fff;color:#3c4043;border:1px solid var(--line);padding:10px 14px;border-radius:12px;font-weight:600;cursor:pointer}
     .hero{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-bottom:18px}
     .panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 2px 10px rgba(31,41,55,.03)}
     .hero h2{margin:0 0 8px;font-size:24px;font-weight:600}.hero p{margin:0;color:var(--muted);line-height:1.75}
-    .rule{margin-top:16px;display:inline-flex;gap:8px;align-items:center;padding:10px 14px;border-radius:12px;background:#fef7e0;border:1px solid #f5e2a3;color:#8a4b00;font-weight:600}
+    .rule{margin-top:16px;display:inline-flex;gap:8px;align-items:center;padding:10px 14px;border-radius:12px;background:#fbf0f7;border:1px solid #ecd6e5;color:#720455;font-weight:600}
     .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:18px}
     .stat .label{color:var(--muted);font-size:13px}.stat .value{font-size:32px;font-weight:700;margin-top:8px;letter-spacing:-.02em}
     .stat .sub{color:var(--muted);font-size:12px;margin-top:8px}
@@ -40,7 +40,7 @@
     .PASS{background:#e6f4ea;color:var(--green)} .FAIL{background:#fce8e6;color:var(--red)} .UNKNOWN{background:#fef7e0;color:var(--amber)}
     label{display:block;margin:8px 0 6px;color:var(--muted);font-size:12px}
     input,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #dadce0;background:#fff;color:var(--text);font-size:14px}
-    input:focus,select:focus{outline:none;border-color:#8ab4f8;box-shadow:0 0 0 4px rgba(26,115,232,.08)}
+    input:focus,select:focus{outline:none;border-color:#d48ab8;box-shadow:0 0 0 4px rgba(145,10,103,.08)}
     .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
     .msg{margin-bottom:16px;padding:12px 14px;border-radius:12px;background:#e6f4ea;border:1px solid #cfe8d6;color:#137333}
     .muted{color:var(--muted)} .mt{margin-top:16px} .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
@@ -106,7 +106,7 @@
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px">
             <div><div class="muted" style="font-size:12px">PASS</div><div style="font-size:22px;font-weight:700;color:#188038">{{ counts.PASS }}</div></div>
             <div><div class="muted" style="font-size:12px">FAIL</div><div style="font-size:22px;font-weight:700;color:#d93025">{{ counts.FAIL }}</div></div>
-            <div><div class="muted" style="font-size:12px">UNKNOWN</div><div style="font-size:22px;font-weight:700;color:#b06000">{{ counts.UNKNOWN }}</div></div>
+            <div><div class="muted" style="font-size:12px">UNKNOWN</div><div style="font-size:22px;font-weight:700;color:#910A67">{{ counts.UNKNOWN }}</div></div>
           </div>
           <p class="muted" style="margin:14px 0 0;font-size:12px">Based on findings stored in this workspace.</p>
         </div>
@@ -116,7 +116,7 @@
         <div class="panel stat"><div class="label">Projects</div><div class="value">{{ projects|length }}</div><div class="sub">Targets under verification</div></div>
         <div class="panel stat"><div class="label">Total findings</div><div class="value">{{ counts.TOTAL }}</div><div class="sub">Evidence-backed results</div></div>
         <div class="panel stat"><div class="label">Verified PASS</div><div class="value" style="color:#188038">{{ counts.PASS }}</div><div class="sub">Proven checks</div></div>
-        <div class="panel stat"><div class="label">Needs proof / fix</div><div class="value" style="color:#b06000">{{ counts.FAIL + counts.UNKNOWN }}</div><div class="sub">FAIL + UNKNOWN</div></div>
+        <div class="panel stat"><div class="label">Needs proof / fix</div><div class="value" style="color:#910A67">{{ counts.FAIL + counts.UNKNOWN }}</div><div class="sub">FAIL + UNKNOWN</div></div>
       </div>
 
       {% if user.role == "admin" %}
